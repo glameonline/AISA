@@ -36,6 +36,6 @@ Title tags: kept as is. They were rewritten for CTR on 29 Oct, and Google needs 
 | Date | marketing agency burnley pos | Clicks (28d) | Calls/emails (GA4) |
 |---|---|---|---|
 | 2 Nov (baseline) | 20.8 | 2 | 0 |
-| 16 Nov (+14d) | | | |
+| 27 Nov (+14d, run late) | 27.3 (205 impr) | 0 | n/a |
 | 2 Dec (+30d) | | | |
 | 1 Jan (+60d) | | | |
