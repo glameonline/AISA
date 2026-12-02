@@ -22,6 +22,8 @@ MAP = {
  "blog/marketing-agency-rossendale": "cafe-burnley",
  "blog/web-designer-rossendale": "plumber-burnley",
  "blog/marketing-agency-darwen": "cafe-burnley",
+ "blog/web-designer-darwen": "plumber-burnley",
+ "blog/marketing-agency-haslingden": "cafe-burnley",
  "burnley": "restaurant-burnley",
 }
 NOUN = lambda s: s.split("-")[0]
