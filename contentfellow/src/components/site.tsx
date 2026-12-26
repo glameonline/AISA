@@ -12,7 +12,7 @@ export async function Header() {
   const acc = v ? { name: v.name, org: v.org?.name ?? null, orgId: v.org?.id ?? null, orgs: v.orgs.map((o) => ({ id: o.id, name: o.name, kind: o.kind })), home: isCreator(v.org) ? "/creator" : "/brand", staff: !!v.staffRole } : null;
   return <><a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a><DemoBar /><header className="sticky top-0 z-30 border-b border-line bg-white"><div className="mx-auto flex h-16 max-w-[100rem] items-center gap-6 px-4 lg:px-6"><Logo />
     <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">{LINKS.map(([h, l]) => <Link key={h} href={h} className="rounded-lg px-3 py-2 text-[0.95rem] font-medium hover:bg-soft">{l}</Link>)}</nav>
-    <div className="ml-auto flex items-center gap-2">{acc ? <><Bell /><AccountMenu a={acc} /></> : <><Link href="/login" className="btn-quiet hidden sm:inline-flex">Log in</Link><Link href="/register" className="btn-primary">Join free</Link></>}<MobileMenu links={acc ? LINKS : [...LINKS, ["/login", "Log in"]]} /></div></div></header></>;
+    <div className="ml-auto flex items-center gap-1 sm:gap-2">{acc ? <><Bell /><AccountMenu a={acc} /></> : <><Link href="/login" className="btn-quiet hidden sm:inline-flex">Log in</Link><Link href="/register" className="btn-primary">Join free</Link></>}<MobileMenu links={acc ? LINKS : [...LINKS, ["/login", "Log in"]]} /></div></div></header></>;
 }
 export function Footer() {
   const col = (t: string, ls: [string, string][]) => <div><h2 className="mb-2 text-base!">{t}</h2><ul className="space-y-1.5 text-[0.95rem]">{ls.map(([h, l]) => <li key={h}><Link href={h} className="hover:underline">{l}</Link></li>)}</ul></div>;

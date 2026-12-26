@@ -2,20 +2,20 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Bell as BellIcon, ChevronDown, Menu } from "lucide-react";
+import { Bell as BellIcon, ChevronDown, CircleUserRound, Menu } from "lucide-react";
 import { call } from "./client";
 function Pop({ button, label, children, className = "" }: { button: ReactNode; label: string; children: (close: () => void) => ReactNode; className?: string }) {
   const [open, setOpen] = useState(false), ref = useRef<HTMLDivElement>(null), path = usePathname();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => { if (!open) return; const f = (e: MouseEvent | KeyboardEvent) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false); }; addEventListener("mousedown", f); addEventListener("keydown", f); return () => { removeEventListener("mousedown", f); removeEventListener("keydown", f); }; }, [open]);
-  return <div ref={ref} className={`relative ${className}`}><button type="button" className="btn-quiet relative" aria-expanded={open} aria-label={label} onClick={() => setOpen(!open)}>{button}</button>{open && <div className="card absolute right-0 z-40 mt-1 max-h-[75dvh] w-72 overflow-y-auto p-2 shadow-lg">{children(() => setOpen(false))}</div>}</div>;
+  return <div ref={ref} className={`relative ${className}`}><button type="button" className="btn-quiet relative" aria-expanded={open} aria-label={label} onClick={() => setOpen(!open)}>{button}</button>{open && <div className="card absolute right-0 z-40 mt-1 max-h-[75dvh] w-72 max-w-[calc(100vw-7rem)] overflow-y-auto p-2 shadow-lg">{children(() => setOpen(false))}</div>}</div>;
 }
 const item = "block w-full rounded-lg px-3 py-2.5 text-left hover:bg-soft";
 export function MobileMenu({ links }: { links: string[][] }) { return <Pop className="lg:hidden" label="Menu" button={<Menu size={22} />}>{() => links.map(([h, l]) => <Link key={h} href={h} className={item}>{l}</Link>)}</Pop>; }
 export function AccountMenu({ a }: { a: { name: string; org: string | null; orgId: string | null; orgs: { id: string; name: string; kind: string }[]; home: string; staff: boolean } }) {
   const router = useRouter(), go = async (path: string, body: object) => { const r = await call(path, body); router.push(r.next); router.refresh(); };
   const KIND: Record<string, string> = { brand: "Brand", agency: "Agency", creator: "Creator", network: "Creator team" };
-  return <Pop label={`Account menu for ${a.name}`} button={<><span className="max-w-32 truncate">{a.org ?? a.name}</span><ChevronDown size={16} aria-hidden /></>}>{() => <>
+  return <Pop label={`${a.org ?? a.name}: account menu`} button={<><CircleUserRound size={22} aria-hidden className="sm:hidden" /><span className="hidden max-w-32 truncate sm:inline">{a.org ?? a.name}</span><ChevronDown size={16} aria-hidden className="hidden sm:block" /></>}>{() => <>
     <Link href={a.home} className={item}>My dashboard</Link><Link href="/messages" className={item}>Messages</Link><Link href="/account" className={item}>Account and security</Link>{a.staff && <Link href="/admin" className={item}>Admin Studio</Link>}
     <div className="my-1 border-t border-line pt-1">{a.orgs.length > 1 && <p className="px-3 pt-1 text-sm text-muted">Switch to</p>}{a.orgs.filter((o) => o.id !== a.orgId).map((o) => <button key={o.id} className={item} onClick={() => go("/api/orgs", { action: "switch", orgId: o.id })}>{o.name} <span className="text-sm text-muted">{KIND[o.kind]}</span></button>)}<Link href="/switch?add=1" className={item}>Add another account</Link></div>
     <button className={`${item} border-t border-line`} onClick={() => go("/api/auth/logout", {})}>Log out</button></>}</Pop>;

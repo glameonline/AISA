@@ -5,7 +5,8 @@ import { call, Field, Status, toMinor } from "./client";
 import { MapView, type MapConfig, type Pin } from "./map";
 import { WhereInput } from "./where";
 import { RadiusSelect, TopicSelect, type Topic } from "./finder";
-import { CampaignCardView, payText } from "./cards";
+import { CampaignCardView } from "./cards";
+import { payText } from "@/lib/card-text";
 import type { CampaignCard } from "@/lib/campaigns";
 import { PLATFORM_LABEL, PLATFORMS } from "@/lib/units";
 /** The same map in reverse: creators see what brands pay, and where. */

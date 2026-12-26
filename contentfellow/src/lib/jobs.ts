@@ -27,7 +27,7 @@ export async function runJobs(handlers: Record<string, Handler>, n = 20) {
       await sys`update jobs set status = ${dead ? "dead" : "queued"}, last_error = ${msg}, locked_at = null, run_at = now() + make_interval(secs => ${backoffSeconds(j.attempts)}) where id = ${j.id}`;
       if (dead || j.attempts === 3) {
         const { notifyAdmin } = await import("./notify");
-        await notifyAdmin({ category: j.kind === "sheet_sync" ? "sheets_failure" : "integration_failure", priority: "high", title: j.kind === "sheet_sync" ? "Google Sheets sync is failing" : `Background job failing: ${j.kind}`, body: msg, link: "/admin/jobs", dedupe: `jobfail:${j.kind}:${new Date().toISOString().slice(0, 13)}` });
+        await notifyAdmin({ category: j.kind === "sheet_sync" ? "sheets_failure" : "integration_failure", priority: "high", title: j.kind === "sheet_sync" ? "Google Sheets sync is failing" : `Background job failing: ${j.kind}`, body: msg, link: "/admin/integrations", dedupe: `jobfail:${j.kind}:${new Date().toISOString().slice(0, 13)}` });
       }
     }
   }));

@@ -106,7 +106,7 @@ export async function register(i: RegisterInput, ua: string, ip: string) {
     await sendToken(u.id, i.email, "verify_email", sql);
     return u.id as string;
   });
-  // Same outcome on screen whether or not the address was already registered, so accounts cannot be enumerated.
+  // An existing address is not told so on screen and its owner gets an email. The next step still differs from a new account, so a patient visitor could infer it; see KNOWN_LIMITATIONS.md.
   if (!res) {
     await enqueue("email", { to: i.email, template: "already_registered", subject: "You already have an account", body: "Someone, probably you, tried to register with this email address. Log in or reset your password instead.", link: "/login" }, { dedupe: `already:${sha256(i.email)}:${new Date().toISOString().slice(0, 10)}` });
     return null;

@@ -98,7 +98,7 @@ async function settleCharge(sql: Tx, provider: string, e: ProviderEvent) {
     return;
   }
   await sql`update payments set status = 'succeeded', settled_at = now(), provider_ref = ${e.paymentIntent ?? p.provider_ref} where id = ${p.id}`;
-  await move(sql, b, "payment_received", "system", null, `Payment received: ${money(p.amount_minor, p.currency)}`);
+  await move(sql, b, "payment_received", "system", null, "Payment received");
   const [{ n }] = await sql`select nextval('invoice_seq') as n`;
   await sql`insert into invoices (number, booking_id, to_org_id, kind, lines, total_minor, currency, tax_note) values (${`CF-${new Date().getFullYear()}-${n}`}, ${b.id}, ${b.brand_org_id}, 'brand_invoice',
     ${sql.json([{ label: `Creator services, ${b.creator_name}`, minor: b.subtotal_minor }, { label: `ContentFellow booking fee (${b.brand_fee_bps / 100}%)`, minor: b.brand_fee_minor }])}, ${b.brand_total_minor}, ${b.currency}, 'Tax treatment not configured. To be set with an accountant before live payments.')`;
@@ -220,9 +220,9 @@ export async function decideRefund(staff: Viewer, disputeId: string, approve: bo
     if (ref) await sql`update payments set status = ${ref.status}, provider_ref = ${ref.ref}, settled_at = now() where idempotency_key = ${key}`;
     await sql`update disputes set status = ${refund > 0 ? "resolved" : "rejected"}, resolved_at = now() where id = ${disputeId}`;
     if (refund === 0) await move(sql, b, "resume", "staff", staff.userId, "Dispute closed without a refund", b.state_before_dispute);
-    else if (refund === b.brand_total_minor) await move(sql, b, "refund", "staff", staff.userId, `Full refund of ${money(refund, b.currency)}`);
+    else if (refund === b.brand_total_minor) await move(sql, b, "refund", "staff", staff.userId, "Full refund to the brand");
     else { await move(sql, b, "refund", "staff", staff.userId, `Partial refund of ${money(refund, b.currency)}`, "completed"); await completed(sql, b); }
-    for (const s of ["brand", "creator"] as const) await tell(b, s, refund ? `Dispute decided: ${money(refund, b.currency)} refunded` : "Dispute closed without a refund", sql, "high");
+    for (const s of ["brand", "creator"] as const) await tell(b, s, refund ? (s === "brand" ? `Dispute decided: ${money(refund, b.currency)} refunded` : "Dispute decided: the brand was refunded") : "Dispute closed without a refund", sql, "high");
     await audit("staff", staff.userId, "refund.decided", disputeId, { refund }, sql);
     await syncSheet("Revenue", b.id, sql);
   });

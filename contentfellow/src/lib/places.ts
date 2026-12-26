@@ -36,7 +36,7 @@ export async function searchPlaces(input: string, country?: string | null, limit
   out.push(...rows.map(shape));
   if (!out.length && q.length >= 4) { // spelling mistakes
     const fuzzy = await sys`select ${sel}, max(similarity(n.norm, ${q})) as sim from place_names n join places p on p.id = n.place_id join countries c on c.code = p.country_code
-      left join admin1 a on a.country_code = p.country_code and a.code = p.admin1_code where n.norm % ${q} ${cc ? sys`and p.country_code = ${cc}` : sys``}
+      left join admin1 a on a.country_code = p.country_code and a.code = p.admin1_code where n.norm % ${q} and similarity(n.norm, ${q}) >= 0.4 ${cc ? sys`and p.country_code = ${cc}` : sys``}
       group by p.id, a.name, c.name order by max(similarity(n.norm, ${q})) * 10 + ln(p.population + 10) / 4 desc limit ${limit}`;
     out.push(...fuzzy.map(shape));
   }

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { call, Dialog, useAction } from "./client";
+import { ActionForm, call, Dialog, Field, useAction } from "./client";
+export const NewList = () => <ActionForm to="/api/saved" submit="Create" ok="Created." make={(f) => ({ action: "list", name: f.get("name") })}><Field label="List name"><input className="field" name="name" required maxLength={60} /></Field></ActionForm>;
 export function ShareList({ id, token }: { id: string; token: string | null }) {
   const [t, setT] = useState(token), [open, setOpen] = useState(false), a = useAction(), url = t && typeof location !== "undefined" ? `${location.origin}/list/${t}` : "";
   const set = (on: boolean) => void a.run(() => call("/api/saved", { action: "share", listId: id, on }), (r) => setT(r.token));

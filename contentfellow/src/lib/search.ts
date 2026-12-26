@@ -61,7 +61,7 @@ export function toCard(r: any, ctx: CardContext, m?: Match, label?: Label): Crea
     id: r.id, slug: r.slug && showName ? r.slug : r.id, name: showName ? r.display_name : `${primaryNiche ?? "Content"} creator${r.city ? ` in ${r.city}` : ""}`, headline: showName ? r.headline : "",
     avatar: showName && r.avatar_upload_id ? `/api/files/${r.avatar_upload_id}` : null, type: r.creator_type,
     niches: r.niches.map((n: { niche: string }) => ({ slug: n.niche, label: ctx.labels.get(n.niche) ?? n.niche })), tier: lead?.followers != null ? tierOf(lead.followers, ctx.tiers) : null,
-    city: r.city, country: r.country, countryCode: r.country_code, lat: pos?.lat ?? null, lon: pos?.lon ?? null, distanceMiles: r.dist == null ? null : Math.max(1, Math.round(r.dist / MILE)),
+    city: r.city, country: r.country, countryCode: r.country_code, lat: pos?.lat ?? null, lon: pos?.lon ?? null, distanceMiles: r.dist == null ? null : Math.max(1, (m?.outside ? Math.ceil : Math.round)(r.dist / MILE)),
     channels: r.channels.map((c: ChannelView) => ({ ...c, handle: showLinks ? c.handle : null, url: showLinks ? c.url : null })),
     followers: lead?.followers ?? null, avgViews: lead?.avgViews ?? null, engagement: lead?.engagement ?? null, metricSource: lead?.source ?? "missing",
     priceMinor: r.starting_minor, currency: r.currency, verified: r.verification === "verified", claimed: r.claim === "claimed", availability: r.availability, instantBook: r.instant_book,

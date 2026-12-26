@@ -3,7 +3,11 @@ import { Header } from "@/components/site";
 import { Market } from "@/components/market";
 import { marketBase } from "@/lib/ui-data";
 import { searchCreators, searchSchema } from "@/lib/search";
-export const metadata: Metadata = { title: "Find Influencers & Content Creators", description: "Search creators by town, topic and budget. See prices on the map, compare audiences and book directly.", alternates: { canonical: "/marketplace" } };
+type Q = Promise<Record<string, string | string[] | undefined>>;
+/** Filtered searches are endless variations of this page, so only the plain address is offered to search engines. */
+export async function generateMetadata({ searchParams }: { searchParams: Q }): Promise<Metadata> {
+  return { title: "Find Influencers & Content Creators", description: "Search creators by town, topic and budget. See prices on the map, compare audiences and book directly.", ...(Object.keys(await searchParams).length ? { robots: { index: false, follow: true } } : { alternates: { canonical: "/marketplace" } }) };
+}
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const raw = Object.fromEntries(Object.entries(await searchParams).filter((e): e is [string, string] => typeof e[1] === "string"));
   const b = await marketBase();

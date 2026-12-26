@@ -22,7 +22,7 @@ export const timeText = (d: string | Date) => new Date(d).toLocaleString("en-GB"
 /** Safe subset of Markdown: headings, lists, links, bold. Everything else is shown as text, never as HTML. */
 export function Markdown({ text }: { text: string }) {
   const inline = (s: string): ReactNode[] => s.split(/(\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\)|\*\*[^*]+\*\*)/g).map((p, i) => { const l = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return l ? <a key={i} href={l[2]}>{l[1]}</a> : p.startsWith("**") && p.endsWith("**") && p.length > 4 ? <strong key={i}>{p.slice(2, -2)}</strong> : p; });
-  return <div className="prose-cf">{text.trim().split(/\n{2,}/).map((b, i) => {
+  return <div className="prose-cf">{text.trim().replace(/^(#{2,3} .+)\n(?!\n)/gm, "$1\n\n").replace(/^(?!- |\d+\. |#)(.+)\n(?=(- |1\. ))/gm, "$1\n\n").split(/\n{2,}/).map((b, i) => {
     if (b.startsWith("### ")) return <h3 key={i}>{b.slice(4)}</h3>;
     if (b.startsWith("## ")) return <h2 key={i}>{b.slice(3)}</h2>;
     const ls = b.split("\n");

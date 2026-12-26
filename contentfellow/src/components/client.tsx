@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 export class ApiError extends Error { constructor(public code: string, message: string, public data: any) { super(message); } } // eslint-disable-line @typescript-eslint/no-explicit-any
 export async function call<T = any>(path: string, body?: unknown, method?: string): Promise<T> { // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -42,10 +43,16 @@ function StepUp({ method, onDone, onClose }: { method: string; onDone: () => voi
     <Field label={code ? "Code from your authenticator app" : "Your password"}><input className="field" autoFocus value={v} onChange={(e) => setV(e.target.value)} type={code ? "text" : "password"} inputMode={code ? "numeric" : undefined} autoComplete={code ? "one-time-code" : "current-password"} required /></Field>
     <Status error={err} /><button className="btn-primary mt-4 w-full" disabled={busy}>Confirm</button></form></Dialog>;
 }
-export function Dialog({ title, children, onClose, wide }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
+const never = () => () => {};
+/** Drawn at the end of the page, so a dialog's form is never inside the form that opened it. */
+export function Dialog(p: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
+  const inBrowser = useSyncExternalStore(never, () => true, () => false);
+  return inBrowser ? createPortal(<Sheet {...p} />, document.body) : null;
+}
+function Sheet({ title, children, onClose, wide }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null), id = useId();
   useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); return () => d.close(); }, []);
-  return <dialog ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }}
+  return <dialog ref={ref} aria-labelledby={id} onSubmit={(e) => e.stopPropagation()} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }}
     className={`sheet mt-auto mb-0 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-2xl p-0 backdrop:bg-ink/45 sm:m-auto sm:rounded-2xl ${wide ? "sm:max-w-2xl" : "sm:max-w-md"}`}>
     <div className="p-5"><div className="mb-4 flex items-start justify-between gap-4"><h2 id={id}>{title}</h2><button type="button" className="btn-quiet btn-sm -mt-1 -mr-2" onClick={onClose} aria-label="Close">✕</button></div>{children}</div></dialog>;
 }
