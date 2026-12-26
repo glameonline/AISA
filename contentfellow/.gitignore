@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+.uploads
+.backups
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report
+coverage
+# never commit exports or dumps that may hold personal data
+*.dump
+*.sql.gz
+exports/
