@@ -75,10 +75,13 @@ export function match(brief: Brief, c: Candidate, base: Weights, all: Map<string
   return { id: c.id, score, factors, estimated: [...new Set(est)], outside, reason: explain(brief, c, factors, outside) };
 }
 
+/** "Burgers" -> "burgers", but "Chinese food" keeps its capital. */
+export const midSentence = (s: string) => (/^(Chinese|Pakistani|Indian|Italian|[A-Z]{2})/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
 /** One factual sentence built only from stored data. */
 export function explain(brief: Brief, c: Candidate, f: Record<Factor, number>, outside: boolean): string {
   const miles = c.distanceM == null ? null : Math.max(1, Math.round(c.distanceM / MILE));
-  const topic = (c.nicheLabels[0] ?? "").toLowerCase();
+  const topic = midSentence(c.nicheLabels[0] ?? "");
   const why: string[] = [];
   if (topic) why.push(f.content >= 0.6 ? `specialises in ${topic}` : `covers ${topic}`);
   if (f.audience >= 0.6 && Object.keys(c.audienceCountries).length) {
@@ -96,7 +99,7 @@ export function explain(brief: Brief, c: Candidate, f: Record<Factor, number>, o
  * Smart Search: which out-of-radius creators deserve a place.
  * They must be a strong content match and beat what is already available nearby.
  */
-export function pickOutside(inside: Match[], outside: Match[], max = 5): Match[] {
+export function pickOutside(inside: Match[], outside: Match[], max = Math.max(5, 10 - inside.length)): Match[] {
   const bestInside = Math.max(0, ...inside.map((m) => m.factors.content));
   const strong = outside.filter((m) => m.factors.content >= 0.6 && (m.factors.content > bestInside - 0.05 || inside.filter((i) => i.factors.content >= 0.6).length < 5));
   return strong.sort((a, b) => b.score - a.score).slice(0, max);

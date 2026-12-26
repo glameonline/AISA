@@ -17,7 +17,10 @@
     "geo:import": "tsx scripts/import-geonames.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "demo:code": "tsx scripts/demo-code.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "db:seed:demo": "tsx scripts/seed.ts --demo"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

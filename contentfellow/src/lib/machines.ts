@@ -24,7 +24,7 @@ const T: Record<BookingAction, { from: BookingState[]; to: BookingState; by: Act
   request_revision: { from: ["submitted"], to: "revision_requested", by: ["brand"] },
   approve: { from: ["submitted"], to: "approved", by: ["brand"] },
   publish: { from: ["approved"], to: "published", by: ["creator"] },
-  complete: { from: ["published"], to: "completed", by: ["brand"] },
+  complete: { from: ["published"], to: "completed", by: ["brand", "system"] },
   cancel: { from: ["awaiting_contract", "awaiting_payment"], to: "cancelled", by: ["brand", "creator"] },
   dispute: { from: ["in_production", "submitted", "revision_requested", "approved", "published"], to: "disputed", by: ["brand", "creator"] },
   resume: { from: ["disputed"], to: "in_production", by: ["staff"] }, // real target = state before the dispute

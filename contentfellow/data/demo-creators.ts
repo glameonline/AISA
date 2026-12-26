@@ -1,0 +1,68 @@
+// Entirely fictional creators for demo mode and tests. Handles start with "demo_" and link nowhere.
+export interface DemoCreator { name: string; place: string; cc: string; type: string; niches: string[]; platforms: [string, number, number | null, number | null][]; price: number | null; cur: "GBP" | "USD" | "EUR"; travel: number; bio: string; aud?: Record<string, number>; formats?: string[]; hidden?: boolean; status?: string; langs?: string[] }
+type P = [string, number, number | null, number | null]; // platform, followers, average views, engagement
+const yt = (f: number, v: number, e = 0.05): P => ["youtube", f, v, e], ig = (f: number, v: number | null, e = 0.04): P => ["instagram", f, v, e], tt = (f: number, v: number, e = 0.07): P => ["tiktok", f, v, e];
+const uk = { GB: 0.86, IE: 0.05 };
+
+/** The worked example from the product brief: B is further away and dearer, but a far better fit for a burger restaurant. */
+export const LOCAL: DemoCreator[] = [
+  { name: "Mei Eats North", place: "Padiham", cc: "GB", type: "local", niches: ["chinese-food"], platforms: [ig(6200, 2100)], price: 80, cur: "GBP", travel: 30, bio: "Chinese food, dumplings and noodle shops across East Lancashire.", aud: uk },
+  { name: "Smash Patrol", place: "Harrogate", cc: "GB", type: "youtuber", niches: ["burgers", "street-food"], platforms: [yt(48200, 21500, 0.062), ig(19300, 8800)], price: 250, cur: "GBP", travel: 120, bio: "Honest burger and street food reviews. One patty at a time.", aud: { GB: 0.88, IE: 0.04 } },
+  { name: "Lancashire Lunches", place: "Accrington", cc: "GB", type: "local", niches: ["food"], platforms: [ig(8900, 3300), tt(4100, 5200)], price: 95, cur: "GBP", travel: 40, bio: "Where to eat in Lancashire: cafés, chippies, restaurants and takeaways.", aud: uk },
+  { name: "Bun Voyage", place: "Blackburn", cc: "GB", type: "influencer", niches: ["burgers", "fast-food"], platforms: [tt(23100, 14800, 0.081)], price: 160, cur: "GBP", travel: 60, bio: "Smash burgers, loaded fries and fried chicken around the North West.", aud: uk },
+  { name: "Pennine Plates", place: "Todmorden", cc: "GB", type: "blogger", niches: ["food", "coffee"], platforms: [["website", 5400, 3900, null], ig(3100, 900)], price: 70, cur: "GBP", travel: 35, bio: "Independent restaurants and cafés along the Pennines.", aud: uk },
+  { name: "Fry Day Club", place: "Manchester", cc: "GB", type: "youtuber", niches: ["fast-food", "burgers"], platforms: [yt(131000, 52000, 0.044), tt(88000, 41000)], price: 480, cur: "GBP", travel: 150, bio: "Fast food rankings, burger road trips and takeaway challenges.", aud: { GB: 0.71, US: 0.12 } },
+  { name: "Halal Bites MCR", place: "Rochdale", cc: "GB", type: "influencer", niches: ["burgers", "pakistani-food"], platforms: [ig(34700, 15900, 0.057), tt(27400, 19000)], price: 220, cur: "GBP", travel: 80, bio: "Halal burgers, karahi and grill houses in Greater Manchester.", aud: uk },
+  { name: "Curry Mile Diaries", place: "Bradford", cc: "GB", type: "local", niches: ["pakistani-food", "indian-food"], platforms: [ig(15600, 6100)], price: 120, cur: "GBP", travel: 50, bio: "Karahi, nihari and biryani, from Bradford outwards.", aud: uk },
+  { name: "The Patty Report", place: "Leeds", cc: "GB", type: "faceless", niches: ["burgers"], platforms: [yt(9400, 6200, 0.071)], price: 140, cur: "GBP", travel: 70, bio: "A faceless channel about nothing but burgers.", aud: uk },
+  { name: "Street Eats Sam", place: "Preston", cc: "GB", type: "influencer", niches: ["street-food", "burgers"], platforms: [tt(12800, 9900, 0.09), ig(7700, 2800)], price: 130, cur: "GBP", travel: 60, bio: "Food markets, burger vans and street food finds.", aud: uk },
+  { name: "Halifax Hungry", place: "Halifax", cc: "GB", type: "local", niches: ["food", "burgers"], platforms: [ig(4800, 2100)], price: 60, cur: "GBP", travel: 40, bio: "Food in Calderdale, with a soft spot for a cheeseburger.", aud: uk },
+  { name: "Slice of the North", place: "Bolton", cc: "GB", type: "influencer", niches: ["pizza", "italian-food"], platforms: [ig(21900, 8700)], price: 150, cur: "GBP", travel: 60, bio: "Pizza and pasta reviews.", aud: uk },
+  { name: "Burger Dad UK", place: "Skipton", cc: "GB", type: "ugc", niches: ["burgers", "family"], platforms: [ig(2300, 1900, 0.08)], price: 90, cur: "GBP", travel: 60, bio: "Family burger nights and ready-to-post food videos for restaurants.", aud: uk, formats: ["ugc_video", "local_visit"] },
+  { name: "Night Market North", place: "Liverpool", cc: "GB", type: "youtuber", niches: ["street-food", "food"], platforms: [yt(61500, 24800)], price: 320, cur: "GBP", travel: 100, bio: "Street food markets in the North of England.", aud: uk },
+  { name: "Burnley Fit Life", place: "Burnley", cc: "GB", type: "local", niches: ["fitness", "health"], platforms: [ig(5200, 1700)], price: 65, cur: "GBP", travel: 25, bio: "Gym sessions and healthy habits in Burnley.", aud: uk },
+  { name: "Clarets Kitchen", place: "Burnley", cc: "GB", type: "local", niches: ["food"], platforms: [ig(900, 700, 0.09)], price: 40, cur: "GBP", travel: 15, bio: "New food account for Burnley.", aud: uk },
+];
+const W = (name: string, place: string, cc: string, type: string, niches: string[], platforms: P[], price: number | null, cur: "GBP" | "USD" | "EUR", bio: string, x: Partial<DemoCreator> = {}): DemoCreator => ({ name, place, cc, type, niches, platforms, price, cur, travel: 60, bio, ...x });
+export const WORLD: DemoCreator[] = [
+  W("Zone Two Eats", "London", "GB", "influencer", ["food", "fine-dining"], [ig(212000, 61000), tt(97000, 55000)], 950, "GBP", "London restaurants from chef's tables to late-night noodles.", { aud: { GB: 0.74, US: 0.08 } }),
+  W("The Tasting Notes", "London", "GB", "newsletter", ["fine-dining"], [["newsletter", 18400, 8200, null]], 380, "GBP", "A weekly letter about fine dining and tasting menus.", { aud: uk }),
+  W("Ledger & Latte", "London", "GB", "podcaster", ["business", "coffee"], [["podcast", 42000, 11800, null], ["linkedin", 26000, 9000, 0.03]], 600, "GBP", "Small-business finance conversations.", { aud: { GB: 0.6, US: 0.2 } }),
+  W("Glow by Ada", "London", "GB", "influencer", ["beauty"], [ig(88000, 31000), yt(41000, 16000)], 520, "GBP", "Skincare routines for deeper skin tones.", { aud: { GB: 0.55, NG: 0.2 } }),
+  W("Rack Pull Rosie", "Leeds", "GB", "influencer", ["fitness", "supplements"], [ig(38000, 14000), tt(51000, 30000)], 240, "GBP", "Strength training and honest supplement reviews.", { aud: uk }),
+  W("Smile Files", "Manchester", "GB", "ugc", ["dental", "beauty"], [tt(6700, 5100)], 110, "GBP", "Clear aligner diary and dental tips.", { aud: uk, formats: ["ugc_video", "tiktok_video"] }),
+  W("Quiet Machines", "Manchester", "GB", "faceless", ["technology", "software"], [yt(286000, 74000)], 1400, "GBP", "Calm, faceless explainers on software and AI tools.", { aud: { GB: 0.3, US: 0.38, IN: 0.1 } }),
+  W("Rain Check Travels", "Glasgow", "GB", "blogger", ["travel", "lifestyle"], [["website", 32000, 21000, null], ig(17000, 5200)], 210, "GBP", "City breaks and hotels in every kind of weather.", { aud: uk }),
+  W("Brum Bakes", "Birmingham", "GB", "influencer", ["desserts"], [ig(27500, 9800)], 170, "GBP", "Cakes, bakeries and dessert bars in the Midlands.", { aud: uk }),
+  W("Private Palate", "Cardiff", "GB", "influencer", ["food"], [ig(33000, 12000)], 200, "GBP", "Restaurant reviews.", { aud: uk, hidden: true }),
+  W("Slice Subway", "New York City", "US", "youtuber", ["pizza", "food"], [yt(412000, 138000), tt(250000, 160000)], 2600, "USD", "Every slice shop on every subway line.", { aud: { US: 0.78, CA: 0.07 } }),
+  W("Borough Bites", "New York City", "US", "influencer", ["food", "burgers"], [ig(56000, 21000)], 450, "USD", "Diners, burgers and bodega sandwiches.", { aud: { US: 0.85 } }),
+  W("Founders After Dark", "New York City", "US", "podcaster", ["business", "software"], [["podcast", 74000, 26000, null], ["x", 31000, 12000, 0.02]], 1800, "USD", "Late-night talks with startup founders.", { aud: { US: 0.7 } }),
+  W("Canyon Coffee Club", "Los Angeles", "US", "influencer", ["coffee", "lifestyle"], [ig(102000, 34000)], 780, "USD", "Los Angeles coffee bars and slow mornings.", { aud: { US: 0.8 } }),
+  W("Pixel Pantry", "Los Angeles", "US", "streamer", ["gaming", "food"], [["twitch", 145000, 6200, null], yt(98000, 27000)], 1200, "USD", "Cosy games and snack rankings, live.", { aud: { US: 0.66, GB: 0.1 } }),
+  W("Vegan Valley", "Los Angeles", "US", "influencer", ["vegan-food", "health"], [ig(64000, 22000)], 540, "USD", "Plant-based restaurants and recipes.", { aud: { US: 0.82 } }),
+  W("Desk Setup Daily", "Austin", "US", "youtuber", ["technology"], [yt(1240000, 310000)], 9500, "USD", "Desk tours, gadgets and laptops.", { aud: { US: 0.5, IN: 0.12, GB: 0.09 } }),
+  W("Trailhead Tess", "Denver", "US", "influencer", ["travel", "fitness"], [ig(47000, 18000)], 420, "USD", "Mountain trips and trail running.", { aud: { US: 0.86 } }),
+  W("Windy City Wings", "Chicago", "US", "influencer", ["fast-food", "burgers"], [tt(131000, 72000)], 890, "USD", "Wings, burgers and hot dogs, ranked.", { aud: { US: 0.9 } }),
+  W("Queen West Closet", "Toronto", "CA", "influencer", ["fashion"], [ig(39000, 13500)], 360, "USD", "Vintage and independent fashion in Toronto.", { aud: { CA: 0.7, US: 0.18 } }),
+  W("Poutine Atlas", "Montréal", "CA", "youtuber", ["fast-food", "travel"], [yt(22000, 9100)], 240, "USD", "One province, five hundred poutines.", { aud: { CA: 0.8 }, langs: ["fr", "en"] }),
+  W("Kiez Kurier", "Berlin", "DE", "blogger", ["travel", "music"], [["website", 41000, 28000, null], ig(26000, 8000)], 320, "EUR", "Hostels, clubs and city breaks in Berlin.", { aud: { DE: 0.64 }, langs: ["de", "en"] }),
+  W("Pâte à Paris", "Paris", "FR", "influencer", ["desserts", "coffee"], [ig(173000, 58000)], 1100, "EUR", "Pâtisserie and café corners.", { aud: { FR: 0.6, US: 0.1 }, langs: ["fr"] }),
+  W("Tapas con Lucía", "Madrid", "ES", "influencer", ["food"], [ig(58000, 20000), tt(44000, 31000)], 390, "EUR", "Tapas bars and market food in Madrid.", { aud: { ES: 0.7 }, langs: ["es"] }),
+  W("Moda Milano Minuto", "Milan", "IT", "influencer", ["fashion", "beauty"], [ig(655000, 140000)], 4200, "EUR", "Street style in one minute.", { aud: { IT: 0.5 }, langs: ["it"] }),
+  W("Tokyo Desk Lunch", "Tokyo", "JP", "youtuber", ["food", "street-food"], [yt(94000, 40000)], 700, "USD", "Affordable weekday lunches in Tokyo.", { aud: { JP: 0.55, US: 0.15 }, langs: ["ja", "en"] }),
+  W("Mumbai Meal Map", "Mumbai", "IN", "influencer", ["indian-food", "street-food"], [ig(320000, 110000)], 850, "USD", "Vada pav to thali, street by street.", { aud: { IN: 0.88 }, langs: ["hi", "en"] }),
+  W("Lahore Lantern", "Lahore", "PK", "youtuber", ["pakistani-food"], [yt(187000, 82000)], 500, "USD", "Old-city food walks in Lahore.", { aud: { PK: 0.7, GB: 0.1 }, langs: ["ur", "en"] }),
+  W("Marina Motors", "Dubai", "AE", "influencer", ["automotive", "lifestyle"], [ig(520000, 130000)], 5200, "USD", "Cars and city life in Dubai.", { aud: { AE: 0.45 }, langs: ["ar", "en"] }),
+  W("Singapore Study Room", "Singapore", "SG", "faceless", ["education"], [yt(73000, 29000)], 480, "USD", "Faceless science and history explainers.", { aud: { SG: 0.35, IN: 0.2, US: 0.15 } }),
+  W("Lagos Skin Lab", "Lagos", "NG", "influencer", ["beauty"], [ig(91000, 37000), tt(64000, 48000)], 340, "USD", "Skincare tested in Lagos heat.", { aud: { NG: 0.8 } }),
+  W("Nairobi Tech Talk", "Nairobi", "KE", "podcaster", ["technology", "business"], [["podcast", 12000, 4700, null]], 180, "USD", "Startups and phones in East Africa.", { aud: { KE: 0.7 } }),
+  W("Cape Trail Diaries", "Cape Town", "ZA", "youtuber", ["travel"], [yt(35000, 12000)], 290, "USD", "Hikes, stays and coast roads.", { aud: { ZA: 0.55, GB: 0.15 } }),
+  W("Sabor de São Paulo", "São Paulo", "BR", "influencer", ["food", "burgers"], [ig(240000, 90000)], 760, "USD", "Restaurantes, hambúrguer e boteco.", { aud: { BR: 0.92 }, langs: ["pt"] }),
+  W("Parrilla Porteña", "Buenos Aires", "AR", "youtuber", ["food"], [yt(66000, 25000)], 310, "USD", "Steak houses of Buenos Aires.", { aud: { AR: 0.75 }, langs: ["es"] }),
+  W("Harbour Hair Diaries", "Sydney", "AU", "ugc", ["beauty"], [ig(14000, 6100)], 190, "USD", "Salon videos and hair routines.", { aud: { AU: 0.8 }, formats: ["ugc_video", "instagram_reel"] }),
+  W("Melbourne Grind", "Melbourne", "AU", "influencer", ["coffee"], [ig(48000, 19000)], 350, "USD", "Laneway coffee, properly reviewed.", { aud: { AU: 0.83 } }),
+  W("Paws of Perth", "Perth", "AU", "influencer", ["pets"], [tt(77000, 52000)], 410, "USD", "Two rescue dogs and a camera.", { aud: { AU: 0.6, US: 0.15 } }),
+  W("Quote Me Casually", "Dublin", "IE", "media", ["business"], [["newsletter", 9600, 4300, null]], null, "EUR", "Marketing news for small firms. Prices on request.", { aud: { IE: 0.6, GB: 0.25 } }),
+  W("Pending Penny", "Bristol", "GB", "influencer", ["home"], [ig(7200, 2400)], 85, "GBP", "DIY and small-space interiors.", { aud: uk, status: "pending" }),
+];

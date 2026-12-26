@@ -13,6 +13,7 @@ const schema = z.object({
   SYSTEM_DATABASE_URL: z.string().default("postgres://cf_system:cf_system_dev@localhost:5432/contentfellow"),
   APP_SECRET: z.string().min(32).default("dev-only-secret-change-me-0123456789abcdef"),
   TRUST_PROXY_HEADER: opt, // e.g. cf-connecting-ip. Unset = do not trust any forwarded address.
+  RATE_LIMIT_FACTOR: z.coerce.number().default(1), // raise for automated tests only
   BUSINESS_PROVIDER: z.enum(["sandbox", "photon", "google"]).default("sandbox"),
   PHOTON_URL: z.url().default("https://photon.komoot.io"),
   GOOGLE_PLACES_API_KEY: opt,
@@ -62,6 +63,9 @@ export function checkEnv(e: Env): string[] {
   if (e.EMAIL_PROVIDER === "resend") need(e.RESEND_API_KEY, "EMAIL_PROVIDER=resend needs RESEND_API_KEY");
   if (e.APP_MODE === "demo") need(!e.PAYMENTS_LIVE, "APP_MODE=demo cannot take live payments");
   if (e.APP_MODE === "live") {
+    need(e.TRUST_PROXY_HEADER, "APP_MODE=live needs TRUST_PROXY_HEADER (the header your proxy sets with the visitor address), or rate limits can be evaded");
+    need(e.RATE_LIMIT_FACTOR === 1, "APP_MODE=live must use RATE_LIMIT_FACTOR=1");
+    need(e.APP_URL.startsWith("https://"), "APP_MODE=live needs an https APP_URL");
     need(!e.APP_SECRET.startsWith("dev-only"), "APP_MODE=live needs its own APP_SECRET");
     need(!e.APP_DATABASE_URL.includes("cf_app_dev") && !e.SYSTEM_DATABASE_URL.includes("cf_system_dev"), "APP_MODE=live must not use development database passwords");
     need(e.BUSINESS_PROVIDER !== "sandbox", "APP_MODE=live must not use fictional businesses (BUSINESS_PROVIDER=sandbox)");

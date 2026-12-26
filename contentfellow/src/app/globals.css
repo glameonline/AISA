@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "maplibre-gl/dist/maplibre-gl.css" layer(base);
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-orange: #f97316;
+  --color-orange-ink: #c2410c;
+  --color-orange-soft: #fff4ec;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e2dfdc;
+  --color-soft: #f5f5f4;
+  --color-ok: #166534;
+  --color-bad: #b91c1c;
+  --color-biz: #1d4ed8;
+}
+@layer base {
+  html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink antialiased; font-size: 16px; line-height: 1.5; }
+  h1 { @apply text-[1.75rem] leading-tight font-bold tracking-[-0.015em] text-balance sm:text-[2rem]; }
+  h2 { @apply text-xl leading-snug font-bold tracking-[-0.01em] text-balance; }
+  h3 { @apply text-base font-semibold; }
+  :focus-visible { outline: 3px solid var(--color-biz); outline-offset: 2px; }
+  ::selection { background: #fdd9bd; }
+  button, select, summary, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { accent-color: var(--color-orange-ink); }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2 text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-150 disabled:opacity-55; }
+  .btn-primary { @apply btn bg-orange text-ink enabled:hover:bg-[#fb8a3c]; }
+  a.btn-primary:hover { background: #fb8a3c; }
+  .btn-plain { @apply btn border-line bg-white text-ink hover:border-ink/40; }
+  .btn-quiet { @apply btn px-3 text-ink hover:bg-soft; }
+  .btn-danger { @apply btn border-bad/40 bg-white text-bad hover:bg-red-50; }
+  .btn-sm { @apply min-h-9 rounded-lg px-3 py-1 text-sm; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .field { @apply block min-h-11 w-full rounded-xl border border-[#8a8580] bg-white px-3 py-2 text-base text-ink placeholder:text-[#78716c] focus:border-biz focus:outline-none focus:ring-3 focus:ring-biz/25; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .link { @apply font-medium text-orange-ink underline decoration-1 underline-offset-3 hover:decoration-2; }
+  .chip { @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-medium hover:border-ink/50 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white; }
+  .tag { @apply inline-flex items-center gap-1 rounded-md bg-soft px-2 py-0.5 text-sm text-ink; }
+  .skeleton { @apply rounded-lg bg-soft; animation: pulse 1.4s ease-in-out infinite; }
+  .prose-cf { @apply max-w-[68ch]; }
+  .prose-cf h2 { @apply mt-8 mb-2; } .prose-cf h3 { @apply mt-6 mb-1; } .prose-cf p { @apply my-3; } .prose-cf ul { @apply my-3 list-disc space-y-1 pl-5; } .prose-cf ol { @apply my-3 list-decimal space-y-1 pl-5; } .prose-cf a { @apply link; }
+  .table-cf { @apply w-full border-collapse text-left text-sm; }
+  .table-cf th { @apply border-b border-line py-2 pr-4 font-semibold whitespace-nowrap text-muted; } .table-cf td { @apply border-b border-line py-2.5 pr-4 align-top; }
+}
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+/* Map pins */
+.pin { @apply flex h-8 items-center rounded-full border border-ink/25 bg-white px-2.5 text-sm font-bold text-ink; box-shadow: 0 1px 4px rgb(28 25 23 / 0.28); transition: transform 0.15s, background-color 0.15s; }
+.pin:hover, .pin[data-active="true"] { background: var(--color-ink); color: #fff; z-index: 5; transform: scale(1.07); }
+.pin[data-top="true"] { background: var(--color-orange); border-color: #9a3412; box-shadow: 0 0 0 5px rgb(249 115 22 / 0.24), 0 1px 4px rgb(28 25 23 / 0.28); z-index: 3; animation: glow 3s ease-in-out infinite; }
+.pin[data-top="true"]:hover, .pin[data-top="true"][data-active="true"] { background: var(--color-ink); color: #fff; }
+.pin[data-outside="true"] { border-style: dashed; border-color: #1c1917; }
+.pin-cluster { @apply flex h-10 min-w-10 items-center justify-center rounded-full border-2 border-white bg-ink px-2 text-sm font-bold text-white; box-shadow: 0 1px 5px rgb(28 25 23 / 0.4); }
+.pin-biz { display: block; width: 34px; height: 42px; filter: drop-shadow(0 2px 3px rgb(28 25 23 / 0.35)); z-index: 4; }
+@keyframes glow { 50% { box-shadow: 0 0 0 9px rgb(249 115 22 / 0.13), 0 1px 4px rgb(28 25 23 / 0.28); } }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+.sheet { animation: sheet 0.22s ease-out; } @keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media print { header, footer, nav, .no-print { display: none !important; } }
