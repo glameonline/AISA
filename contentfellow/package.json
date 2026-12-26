@@ -26,6 +26,7 @@
     "test": "vitest run --reporter=default --reporter=json --outputFile.json=.vitest/results.json",
     "test:e2e": "playwright test",
     "demo:code": "node --env-file-if-exists=.env --import tsx scripts/demo-code.ts",
+    "admin:reset-two-step": "node --env-file-if-exists=.env --import tsx scripts/reset-two-step.ts",
     "admin:create": "node --env-file-if-exists=.env --import tsx scripts/create-admin.ts",
     "db:seed:demo": "node --env-file-if-exists=.env --import tsx scripts/seed.ts --demo"
   },
