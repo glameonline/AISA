@@ -1,0 +1,1 @@
+export const CSTATE: Record<string, [string, string]> = { draft: ["Draft", "plain"], pending: ["Being checked", "warn"], live: ["Live", "ok"], paused: ["Paused", "plain"], closed: ["Closed", "plain"], rejected: ["Needs changes", "bad"] };

@@ -1,0 +1,10 @@
+import Link from "next/link";
+import { needStaff } from "@/lib/session";
+import { sys } from "@/lib/db";
+import { ActionButton } from "@/components/client";
+import { Badge, Empty, PageHead, Section, timeText } from "@/components/ui";
+export const metadata = { title: "Reports" };
+export default async function Page() {
+  await needStaff("moderate"); const [rep, rev] = await Promise.all([sys`select r.*, o.name as by, c.slug, k.title from reports r left join orgs o on o.id = r.reporter_org_id left join creators c on c.id = r.subject_id left join campaigns k on k.id = r.subject_id order by (r.status = 'open') desc, r.created_at desc limit 100`, sys`select r.*, b.public_id from reviews r join bookings b on b.id = r.booking_id order by r.created_at desc limit 30`]);
+  return <><PageHead title="Reports">Staff see the report, not private messages.</PageHead><Section title="Reported by users">{rep.length ? <ul className="space-y-3">{rep.map((r) => <li key={r.id} className="card p-4"><p className="font-semibold">{{ creator: "A creator", campaign: "A campaign", conversation: "A conversation", ip_complaint: "Copyright complaint" }[r.subject_kind as string]}{r.slug && <> <Link className="link" href={`/creator/${r.slug}`}>{r.slug}</Link></>}{r.title && `: ${r.title}`}</p><p className="mt-1">{r.reason}</p><p className="mt-1 text-sm text-muted">{r.by ?? "Unknown"}, {timeText(r.created_at)}</p><div className="mt-2">{r.status === "open" ? <ActionButton to="/api/admin/report" body={{ id: r.id, status: "closed" }}>Close</ActionButton> : <Badge>Closed</Badge>}</div></li>)}</ul> : <Empty title="No reports" />}</Section><Section title="Latest reviews">{rev.length ? <ul className="divide-y divide-line">{rev.map((r) => <li key={r.id} className="flex items-start justify-between gap-3 py-3"><span>{r.rating}/5, {r.public_id}{r.body && `: ${r.body}`}</span><ActionButton to="/api/admin/review" body={{ id: r.id, hidden: r.status === "published" }} className="btn-quiet btn-sm">{r.status === "published" ? "Hide" : "Show again"}</ActionButton></li>)}</ul> : <p className="text-muted">None yet.</p>}</Section></>;
+}

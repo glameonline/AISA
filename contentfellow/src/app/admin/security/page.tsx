@@ -1,0 +1,14 @@
+import { needStaff } from "@/lib/session";
+import { sys } from "@/lib/db";
+import { SCOPES } from "@/lib/mgmt";
+import { StaffForm, TokenForm } from "@/components/admin-forms";
+import { ActionButton } from "@/components/client";
+import { Badge, dateText, PageHead, Section, timeText } from "@/components/ui";
+export const metadata = { title: "Security and staff" };
+export default async function Page() {
+  await needStaff("*"); const [staff, tokens, ev, log] = await Promise.all([sys`select id, name, email, staff_role, mfa_enabled_at from users where staff_role is not null order by staff_role`, sys`select id, name, scopes, expires_at, last_used_at, revoked_at from mgmt_tokens order by created_at desc limit 50`, sys`select * from security_events order by at desc limit 50`, sys`select l.*, u.name from audit_log l left join users u on u.id::text = l.actor_id order by l.id desc limit 100`]);
+  return <><PageHead title="Security and staff" /><Section title="Staff"><ul className="mb-4 divide-y divide-line">{staff.map((s) => <li key={s.id} className="flex flex-wrap justify-between gap-2 py-2"><span>{s.name} <span className="text-muted">{s.email}</span></span><span className="flex gap-2"><Badge>{s.staff_role}</Badge><Badge tone={s.mfa_enabled_at ? "ok" : "bad"}>{s.mfa_enabled_at ? "Two-step on" : "No two-step yet"}</Badge></span></li>)}</ul><StaffForm /></Section>
+    <Section title="Access for Muse"><p className="mb-3 max-w-[65ch] text-muted">A token lets Muse read totals and edit draft pages. It cannot see personal data, move money, delete accounts or deploy.</p>{!!tokens.length && <ul className="mb-4 divide-y divide-line">{tokens.map((t) => <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 py-2"><span><b>{t.name}</b> <span className="text-sm text-muted">{t.scopes.join(", ")} · {t.revoked_at ? "revoked" : `until ${dateText(t.expires_at)}`}{t.last_used_at && ` · used ${timeText(t.last_used_at)}`}</span></span>{!t.revoked_at && <ActionButton to="/api/admin/token-revoke" body={{ id: t.id }} confirm="Muse loses access straight away.">Revoke</ActionButton>}</li>)}</ul>}<TokenForm scopes={SCOPES} /></Section>
+    <Section title="Security events">{ev.length ? <ul className="space-y-1 text-[0.95rem]">{ev.map((e) => <li key={e.id}><span className="text-muted">{timeText(e.at)}</span> {e.kind.replaceAll("_", " ")}</li>)}</ul> : <p className="text-muted">None recorded.</p>}</Section>
+    <Section title="Audit log"><div className="overflow-x-auto"><table className="table-cf"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody>{log.map((l) => <tr key={l.id}><td className="whitespace-nowrap">{timeText(l.at)}</td><td>{l.name ?? l.actor_kind}</td><td>{l.action}</td><td className="max-w-md truncate text-sm text-muted">{JSON.stringify(l.detail)}</td></tr>)}</tbody></table></div></Section></>;
+}

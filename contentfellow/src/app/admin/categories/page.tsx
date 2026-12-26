@@ -1,0 +1,6 @@
+import { needStaff } from "@/lib/session";
+import { sys } from "@/lib/db";
+import { CategoryForm, type Cat } from "@/components/admin-forms";
+import { PageHead, Section } from "@/components/ui";
+export const metadata = { title: "Categories" };
+export default async function Page() { await needStaff("*"); const r = (await sys`select kind, slug, label, parent, keywords, related, active from categories where kind <> 'tier' order by kind, sort, label`) as unknown as Cat[], parents = r.filter((c) => c.kind === "niche" && !c.parent).map((c) => ({ slug: c.slug, label: c.label })); return <><PageHead title="Categories" action={<CategoryForm parents={parents} />}>Topics drive matching, so keep them specific.</PageHead>{[["niche", "Topics"], ["industry", "Industries"], ["creator_type", "Creator types"]].map(([k, l]) => <Section key={k} title={l}><ul className="divide-y divide-line">{r.filter((c) => c.kind === k).map((c) => <li key={c.slug} className="flex items-center gap-3 py-1.5"><span className={`w-52 shrink-0 ${c.parent ? "pl-5" : "font-semibold"} ${c.active ? "" : "text-muted line-through"}`}>{c.label}</span><span className="min-w-0 flex-1 truncate text-sm text-muted">{c.keywords.join(", ")}</span><CategoryForm c={{ ...c }} parents={parents} /></li>)}</ul></Section>)}</>; }

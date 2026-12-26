@@ -14,7 +14,7 @@ import { isDemo } from "@/lib/env";
 export const metadata: Metadata = { title: { absolute: "ContentFellow: Find Influencers & Book Creator Sponsorships" }, alternates: { canonical: "/" } };
 export default async function Home() {
   const [topics, found, camps] = await Promise.all([topicList(), searchCreators(searchSchema.parse({ scope: "world", sort: "rating", limit: "6" }), null), searchCampaigns(listingSchema.parse({ limit: "3", sort: "new" }), null, null)]);
-  const pop = ["food", "fitness", "beauty", "travel", "tech", "gaming", "fashion", "parenting"].map((s) => topics.find((t) => t.slug === s)).filter((t) => !!t);
+  const pop = ["food", "fitness", "beauty", "travel", "technology", "gaming", "fashion", "family"].map((s) => topics.find((t) => t.slug === s)).filter((t) => !!t);
   return <Shell><JsonLd data={siteLd()} />
     <h1 className="max-w-[30ch] text-3xl! sm:text-[2.6rem]!">Find the right creators for your business, not just the closest ones</h1>
     <p className="mt-3 mb-7 max-w-[62ch] text-lg text-muted">See who can promote you, what they charge and why they fit. Searching is free and you do not need an account.</p>
