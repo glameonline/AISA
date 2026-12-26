@@ -35,6 +35,7 @@ export async function maintenance() {
   await sys`delete from email_outbox where created_at < now() - make_interval(days => ${r.outbox_days ?? 90})`;
   await sys`delete from jobs where status = 'done' and finished_at < now() - interval '14 days'`;
   await sys`delete from ai_cache where expires_at < now()`;
+  await sys`select app.purge_audit(${r.audit_months ?? 24})`;
   await sys`update campaigns set status = 'closed' where status = 'live' and deadline < current_date`;
   await sys`delete from creators where claim = 'unclaimed' and not is_demo and created_at < now() - make_interval(months => ${r.unclaimed_import_months ?? 12}) and not exists (select 1 from deals d where d.creator_id = creators.id)`;
   for (const c of await sys`select b.id, b.public_id, b.due_date, cr.org_id from bookings b join creators cr on cr.id = b.creator_id where b.state = 'in_production' and b.due_date <= current_date + 2`) await notifyOrg(c.org_id, { category: "deadline", title: `Due ${c.due_date}: booking ${c.public_id}`, link: `/bookings/${c.id}`, dedupe: `due:${c.id}:${c.due_date}` });

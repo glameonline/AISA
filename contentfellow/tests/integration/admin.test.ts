@@ -5,6 +5,7 @@ import { runJobs } from "@/lib/jobs";
 import { SHEETS, setSheetWriter, syncRecord } from "@/lib/sheets";
 import { askAi, setAiProvider } from "@/lib/ai";
 import { z } from "zod";
+import { maintenance } from "@/lib/worker";
 let owner: Client; const g = new Client();
 beforeAll(async () => { owner = await staff("owner"); });
 test("[AT-23] [AT-24] a creator sees suitable, approved campaigns with budgets, near them and on the map", async () => {
@@ -48,4 +49,10 @@ test("[AT-62] [AT-64] AI is optional: failures fall back, answers are cached, co
     const [u] = await sys`select sum(cost_micros_usd)::int as c from api_usage where provider = 'fake'`; expect(u.c).toBe(6000); setAiProvider({ id: "fake", model: "x", async run() { throw new Error("timeout"); } }); expect(await askAi("t", S, "s", uid(), "u2")).toBeNull(); setAiProvider({ id: "fake", model: "x", async run() { return { value: { wrong: 1 }, inTok: 1, outTok: 1 }; } }); expect(await askAi("t", S, "s", uid(), "u3")).toBeNull();
   } finally { setAiProvider(undefined); }
   expect((await owner.html("/admin/integrations")).text).toContain("Estimated cost");
+});
+test("audit entries cannot be changed or deleted, and only old ones expire", async () => {
+  const tag = uid(); await sys`insert into audit_log (at, actor_kind, action, target) values (now() - interval '25 months', 'system', 'test.old', ${tag}), (now() - interval '7 months', 'system', 'test.kept', ${tag}), (now(), 'system', 'test.new', ${tag})`;
+  await expect(sys`delete from audit_log where target = ${tag}`).rejects.toThrow(/permission denied/); await expect(sys`update audit_log set action = 'x' where target = ${tag}`).rejects.toThrow(/permission denied/);
+  const left = async () => (await sys`select action from audit_log where target = ${tag} order by id`).map((r) => r.action); await maintenance(); expect(await left()).toEqual(["test.kept", "test.new"]);
+  await sys`select app.purge_audit(0)`; expect(await left()).toEqual(["test.new"]);
 });

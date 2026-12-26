@@ -34,3 +34,9 @@ test("[AT-59] a widget pasted into another page loads and links back to the app"
   const partner = createServer((_q, r) => r.setHeader("content-type", "text/html").end('<!doctype html><html lang="en"><title>Partner</title><div data-contentfellow="creators" data-count="3"></div><div data-contentfellow="search"></div><script src="http://localhost:3102/widget.js"></script></html>')); await new Promise<void>((ok) => partner.listen(0, ok));
   try { await page.goto(`http://localhost:${(partner.address() as AddressInfo).port}/`); const f = page.frameLocator('iframe[title="Featured creators"]'); await expect(f.locator("[data-creator]")).toHaveCount(3); await expect(f.locator("[data-creator] a").first()).toHaveAttribute("target", "_top"); await expect(page.frameLocator('iframe[title="Find creators"]').getByLabel("1. Where is your business?")).toBeVisible(); } finally { partner.close(); partner.closeAllConnections(); }
 });
+test("[AT-32] nothing is cut off on a very small phone with a wide font", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phones only"); await page.setViewportSize({ width: 320, height: 640 });
+  for (const p of ["/", near, "/creator/smash-patrol", "/sponsorships", "/pricing", "/login", "/register?as=brand", "/contact"]) {
+    await page.goto(p); await page.evaluate(() => { const s = new CSSStyleSheet(); s.replaceSync("*{font-family:'DejaVu Sans',Verdana,sans-serif!important}"); document.adoptedStyleSheets = [s]; }); await noOverflow(page);
+  }
+});

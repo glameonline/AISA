@@ -1,6 +1,6 @@
-// node scripts/screens.mjs <booking id> <deal id> <campaign id>   Takes the handover screenshots of the running demo and checks every studio page for accessibility faults and sideways overflow.
+// node scripts/screens.mjs <booking id> <deal id>   Takes the handover screenshots of the running demo and checks every studio page for accessibility faults and sideways overflow.
 import { chromium } from "@playwright/test"; import { AxeBuilder } from "@axe-core/playwright"; import { execFileSync } from "node:child_process"; import { mkdirSync } from "node:fs";
-const base = "http://localhost:3000", [, , booking, deal, campaign] = process.argv, b = await chromium.launch(), DIR = "docs/screenshots"; mkdirSync(DIR, { recursive: true });
+const base = "http://localhost:3000", [, , booking, deal] = process.argv, b = await chromium.launch(), DIR = "docs/screenshots"; mkdirSync(DIR, { recursive: true });
 const PW = process.env.DEMO_PASSWORD || "Demo-Marketplace-2026", search = "/marketplace?lat=53.7893&lon=-2.2405&label=Burnley&country=GB&niches=burgers&miles=10";
 const sets = [
   [null, { home: "/", "find-creators": search, "creator-profile": "/creator/smash-patrol", sponsorships: "/sponsorships", "city-page": "/creators/uk/manchester", pricing: "/pricing", guide: "/guides/youtube-sponsorship-cost", "sign-up": "/register?as=brand" }],

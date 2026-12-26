@@ -1,0 +1,293 @@
+[
+[
+1,
+"A guest can search creators without registration."
+],
+[
+2,
+"A brand can register for free."
+],
+[
+3,
+"A creator can register for free."
+],
+[
+4,
+"Countries and cities load from a worldwide dataset."
+],
+[
+5,
+"Users can search small towns."
+],
+[
+6,
+"A brand can search for its actual existing business through an authorised business discovery provider.",
+{
+"state": "Passed with test data only",
+"note": "The real provider adapters are written but have not been tried live"
+}
+],
+[
+7,
+"Selecting the business places its actual location on the map.",
+{
+"note": "Uses the fictional business list"
+}
+],
+[
+8,
+"The business location becomes the centre for radius and distance calculations."
+],
+[
+9,
+"Business ownership is not automatically assumed."
+],
+[
+10,
+"Manual business location selection works."
+],
+[
+11,
+"Radius filtering returns geographically correct results."
+],
+[
+12,
+"Price pins display on the interactive map."
+],
+[
+13,
+"Clicking a pin opens a compact preview."
+],
+[
+14,
+"Relevant platform logos appear correctly."
+],
+[
+15,
+"Clicking a preview opens a full profile."
+],
+[
+16,
+"AI distinguishes a burger restaurant from a general restaurant.",
+{
+"note": "Tested with the built-in rules and AI switched off. No live AI model was called"
+}
+],
+[
+17,
+"Creator classification distinguishes burger reviewers from Chinese food reviewers."
+],
+[
+18,
+"A stronger relevant creator outside the preferred radius can be recommended when Smart Search is enabled."
+],
+[
+19,
+"Strict radius mode never returns outside-radius results."
+],
+[
+20,
+"The map displays 8–10 options when sufficient genuine eligible inventory exists."
+],
+[
+21,
+"Recommended pins receive accessible visual emphasis."
+],
+[
+22,
+"AI explanations are concise and grounded in available information."
+],
+[
+23,
+"Creator-side recommendations work in reverse."
+],
+[
+24,
+"Creators can discover genuine brand campaigns using the reverse map."
+],
+[
+25,
+"Brands can enter custom budgets."
+],
+[
+26,
+"Creators can enter custom rates."
+],
+[
+27,
+"Both parties can negotiate and accept offers."
+],
+[
+28,
+"A complete sandbox booking can be processed.",
+{
+"note": "Test payments only"
+}
+],
+[
+29,
+"Platform commissions are calculated correctly."
+],
+[
+30,
+"Admin can configure commission rates."
+],
+[
+31,
+"Creators can manage multiple channels."
+],
+[
+32,
+"Mobile and desktop interfaces work correctly."
+],
+[
+33,
+"Registration creates a secure database record."
+],
+[
+34,
+"Dashboard totals update automatically."
+],
+[
+35,
+"Admin receives an in-app registration notification."
+],
+[
+36,
+"Campaign bookings generate admin notifications."
+],
+[
+37,
+"Business enquiries generate admin notifications."
+],
+[
+38,
+"Approved reporting fields synchronise to Google Sheets.",
+{
+"note": "Google itself was not connected"
+}
+],
+[
+39,
+"Failed synchronisation jobs retry without creating duplicate records."
+],
+[
+40,
+"Private credentials and sensitive information are excluded from reporting exports."
+],
+[
+41,
+"Unauthorised users cannot access private accounts."
+],
+[
+42,
+"Unauthorised users cannot access admin routes."
+],
+[
+43,
+"Cross-tenant data access is blocked."
+],
+[
+44,
+"Missing API data is never presented as verified."
+],
+[
+45,
+"Empty search results are handled gracefully."
+],
+[
+46,
+"Unsupported locations are handled gracefully."
+],
+[
+47,
+"Imported creator records are deduplicated."
+],
+[
+48,
+"Sensitive information is excluded from public APIs."
+],
+[
+49,
+"Private pages cannot be accessed without authorisation."
+],
+[
+50,
+"Payment webhooks are verified and idempotent."
+],
+[
+51,
+"Administrator MFA is enforced."
+],
+[
+52,
+"Backup restoration works.",
+{
+"note": "Also run by hand on a new installation: 234,908 places and all counted tables restored in 10 seconds"
+}
+],
+[
+53,
+"Public pages contain appropriate SEO metadata."
+],
+[
+54,
+"Structured data matches visible content."
+],
+[
+55,
+"Private dashboards are excluded from indexing."
+],
+[
+56,
+"Empty and duplicate location pages are excluded from indexing."
+],
+[
+57,
+"Search engine access to approved public pages works."
+],
+[
+58,
+"The software can be deployed from the supplied documentation.",
+{
+"state": "Passed, except containers",
+"note": "By hand on 26 Dec 2026: a clean copy of the repository was installed, built, loaded and started using only the README and .env.example. The Docker images could not be built here because the test machine has no Docker service. The release script was rehearsed with stand-ins, including going back after a failed release"
+}
+],
+[
+59,
+"Muse can integrate homepage widgets without rebuilding the application."
+],
+[
+60,
+"Muse integration permissions are documented and restricted."
+],
+[
+61,
+"GitHub contains no production secrets or private customer data.",
+{
+"state": "Passed",
+"note": "`npm run scan:secrets` checks every tracked file and its whole history"
+}
+],
+[
+62,
+"Standard marketplace functionality continues if the AI API becomes unavailable."
+],
+[
+63,
+"Google Drive synchronisation failures do not interrupt customer registration or bookings."
+],
+[
+64,
+"API usage and operating costs are observable."
+],
+[
+65,
+"All critical security findings are resolved or explicitly documented as launch blockers.",
+{
+"state": "Passed for what was tested",
+"note": "No known critical finding is open. The independent penetration test is still needed and is listed as a launch blocker in SECURITY_TEST_REPORT.md"
+}
+]
+]
