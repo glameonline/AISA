@@ -5,7 +5,7 @@ import { isCreator } from "@/lib/auth";
 import { isDemo } from "@/lib/env";
 import { AccountMenu, Bell, MobileMenu } from "./nav";
 export const Logo = () => <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]"><img src="/icon.svg" alt="" width={28} height={28} />ContentFellow</Link>;
-export const DemoBar = () => isDemo ? <p className="bg-ink px-4 py-1.5 text-center text-sm text-white">Demo: every business, creator and campaign here is fictional.</p> : null;
+export const DemoBar = () => isDemo ? <p className="bg-ink px-4 py-1.5 text-center text-sm text-white">Demo: everything here is fictional.</p> : null;
 const LINKS = [["/marketplace", "Find creators"], ["/sponsorships", "Find sponsorships"], ["/how-it-works", "How it works"], ["/pricing", "Pricing"]];
 export async function Header() {
   const v = await getViewer();

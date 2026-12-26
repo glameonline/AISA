@@ -132,9 +132,17 @@ export async function login(email: string, password: string, code: string | unde
     mfa = true;
   }
   await sys`update users set failed_logins = 0, locked_until = null, last_login_at = now() where id = ${u.id}`;
+  await warnNewDevice(u.id, u.email, ua, ip);
   const token = await createSession(u.id, !!u.staff_role, ua, ip, mfa);
   const v = (await viewerFromToken(token))!;
   return { token, next: homeFor(v) };
+}
+/** Tells the owner about a login from a browser they have not used before. Version numbers are ignored so updates do not trigger it. */
+async function warnNewDevice(userId: string, email: string, ua: string, ip: string) {
+  const [s] = await sys`select count(*)::int as n, coalesce(bool_or(regexp_replace(user_agent, '[0-9.]+', '', 'g') = regexp_replace(${ua.slice(0, 200)}, '[0-9.]+', '', 'g')), false) as known from sessions where user_id = ${userId}`;
+  if (!s.n || s.known) return;
+  await securityEvent("login_new_device", userId, ip);
+  await enqueue("email", { to: email, template: "new_device", subject: "New login to your account", body: `Someone logged in from a browser you have not used before, on ${new Date().toUTCString()}. If this was you, there is nothing to do. If not, change your password and end your other sessions now.`, link: "/account" });
 }
 export const homeFor = (v: Viewer) => (v.staffRole ? "/admin" : isCreator(v.org) ? "/creator" : "/brand");
 

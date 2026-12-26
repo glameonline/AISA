@@ -40,6 +40,7 @@ const schema = z.object({
   GOOGLE_SHEET_ID: opt,
   UPLOAD_DIR: z.string().default("./.uploads"),
   GOOGLE_SITE_VERIFICATION: opt,
+  RELEASE: z.string().default("local"), // set by the release script, shown to Muse and admins
 });
 
 export type Env = z.infer<typeof schema>;

@@ -10,7 +10,7 @@ import { audit } from "./audit";
 import { notifyAdmin } from "./notify";
 import { clearConfigCache } from "./config";
 
-export const SCOPES = { "metrics:read": "Read totals", "health:read": "Read job and integration health", "content:write": "Create and edit draft guides and help pages", "categories:write": "Edit category labels and keywords", "changes:request": "Ask for a sensitive change that a person must approve" } as const;
+export const SCOPES = { "metrics:read": "Read totals", "activity:read": "Read recent registrations, campaigns, enquiries and alerts, without names or contact details", "health:read": "Read job and integration health", "content:write": "Create and edit draft guides and help pages", "categories:write": "Edit category labels and keywords", "changes:request": "Ask for a sensitive change that a person must approve" } as const;
 export type Scope = keyof typeof SCOPES;
 export function mgmt(scope: Scope, fn: (c: { tokenId: string; req: Request; params: Record<string, string> }) => Promise<unknown>) {
   return async (req: Request, x: { params: Promise<any> }) => { // eslint-disable-line @typescript-eslint/no-explicit-any
