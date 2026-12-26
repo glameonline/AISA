@@ -2,8 +2,8 @@
 
 Made by `npm run docs` from the test tools' own result files, not typed by hand.
 
-- Run: 2026-12-26 03:48 UTC, on commit f8260ee or its direct successor
-- Automated tests: **142 passed, 0 failed**
+- Run: 2026-12-26 04:04 UTC, on commit bdd48a0 or its direct successor
+- Automated tests: **144 passed, 0 failed**
 - Where: production build, PostgreSQL 16 with PostGIS, Chromium at desktop and phone size
 - **Outside services: every one was a stand-in.** No test used a live Stripe, Google, AI, email or social media account. "Passed" below never means a live connection was proven.
 
@@ -128,6 +128,7 @@ npm run scan:secrets && npm audit && npm run lint && npm run typecheck
 | contact details are hidden in messages, prices are not | unit | Passed |
 | uploads are judged by their content, not their name | unit | Passed |
 | live mode refuses to start with development settings | unit | Passed |
+| a live site accepts only real payments | unit | Passed |
 | [AT-27] only the other side can accept, and only the terms they saw | unit | Passed |
 | [AT-28] the normal path through a booking | unit | Passed |
 | finished bookings cannot be changed, and nobody can mark a payment as received by hand | unit | Passed |
@@ -181,6 +182,7 @@ npm run scan:secrets && npm audit && npm run lint && npm run typecheck
 | [AT-55] [AT-56] [AT-57] public pages are open to search and AI crawlers; private, thin and widget pages are not | API and database | Passed |
 | [AT-54] real profiles carry matching profile markup without private details | API and database | Passed |
 | [AT-63] when the business search provider is down, people can still type a town | API and database | Passed |
+| without real payments, nobody can mark a booking as paid on a live site | API and database | Passed |
 | [AT-53] every public page has its own title, description, canonical address and one main heading | API and database | Passed |
 | [AT-54] structured data is valid and says only what the page shows | API and database | Passed |
 | [AT-55] private areas tell search engines to stay away as well as needing a login | API and database | Passed |

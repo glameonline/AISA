@@ -9,7 +9,7 @@ export function nextStep(r: Row, side: "brand" | "creator"): string | null {
   if (!r.booking_id) return r.status === "negotiating" && r.offer_status === "open" ? (r.made_by === side ? null : "Reply to this offer") : null;
   const s = r.state as BookingState;
   if (s === "awaiting_contract") return (side === "brand" ? r.brand_signed : r.creator_signed) ? null : "Sign the agreement";
-  if (side === "brand") return s === "awaiting_payment" ? "Pay to start work" : s === "submitted" ? "Review the content" : s === "published" ? "Confirm it is live" : null;
+  if (side === "brand") return s === "awaiting_payment" ? "Payment is next" : s === "submitted" ? "Review the content" : s === "published" ? "Confirm it is live" : null;
   return s === "in_production" ? "Send your content" : s === "revision_requested" ? "Send the changes" : s === "approved" ? "Publish and add the link" : null;
 }
 export function DealList({ rows, side }: { rows: readonly Row[]; side: "brand" | "creator" }) {

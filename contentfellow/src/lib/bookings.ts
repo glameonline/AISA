@@ -3,7 +3,7 @@ import { AppError, bad, notFound } from "./errors";
 import type { Viewer } from "./auth";
 import { nextBookingState, STATE_LABEL, type BookingAction, type BookingState, type Side } from "./machines";
 import { bps, money } from "./money";
-import { paymentProvider, type ProviderEvent } from "./payments";
+import { needPayments, paymentProvider, paymentsOpen, type ProviderEvent } from "./payments";
 import { conversationFor, systemMessage } from "./chat";
 import { notifyAdmin, notifyOrg, syncSheet } from "./notify";
 import { enqueue } from "./jobs";
@@ -44,7 +44,7 @@ export async function signContract(v: Viewer, id: string, seenHash: string) {
     await audit("user", v.userId, "contract.signed", id, { side, hash: seenHash }, sql);
     if (b[side === "brand" ? "creator_signed_at" : "brand_signed_at"]) {
       await move(sql, b, "contract_signed", "system", v.userId, "Both sides signed");
-      await tell(b, "brand", "Agreement signed. Pay to start work", sql, "high");
+      await tell(b, "brand", paymentsOpen ? "Agreement signed. Pay to start work" : "Agreement signed. We will open payments soon", sql, "high");
     } else await tell(b, side === "brand" ? "creator" : "brand", `${side === "brand" ? b.brand_name : b.creator_name} signed. Your signature is next`, sql, "high");
   });
 }
@@ -53,6 +53,7 @@ export async function startCheckout(v: Viewer, id: string) {
   const { b, side } = await bookingSide(v, id);
   if (side !== "brand") throw bad("Only the brand pays for a booking.");
   if (b.state !== "awaiting_payment") throw new AppError(409, "bad_state", b.state === "awaiting_contract" ? "Both sides need to sign before payment." : "This booking is already paid.");
+  needPayments();
   const provider = paymentProvider();
   let [p] = await sys`select * from payments where booking_id = ${id} and kind = 'charge' and status = 'pending'`;
   if (!p) {

@@ -6,6 +6,7 @@ import { safeCell, SHEETS } from "@/lib/sheets";
 import { maskContacts } from "@/lib/chat";
 import { sniff } from "@/lib/uploads";
 import { checkEnv, env } from "@/lib/env";
+import { paymentsOpenFor } from "@/lib/payments";
 test("[AT-50] payment messages need a fresh, correct signature", () => {
   const b = '{"id":"evt_1"}', s = "secret", now = Math.floor(Date.now() / 1000);
   expect(verifySignature(b, sign(b, s), s)).toBe(true); expect(verifySignature(b + " ", sign(b, s), s)).toBe(false); expect(verifySignature(b, sign(b, "other"), s)).toBe(false); expect(verifySignature(b, null, s)).toBe(false); expect(verifySignature(b, sign(b, s, now - 301), s)).toBe(false);
@@ -28,3 +29,7 @@ test("[AT-40] spreadsheets cannot receive secrets, contact details or formulas",
 test("contact details are hidden in messages, prices are not", () => { const m = (s: string) => { const r = maskContacts(s) as unknown; return typeof r === "string" ? r : JSON.stringify(r); }; expect(m("mail me at sam@example.com")).not.toContain("sam@example.com"); expect(m("call 07700 900123")).not.toContain("900123"); expect(m("I can do £1,250 for 2 videos by 14 March 2027")).toContain("£1,250 for 2 videos by 14 March 2027"); });
 test("uploads are judged by their content, not their name", () => { expect(sniff(Buffer.from("<svg onload=alert(1)>"))).toBeNull(); expect(sniff(Buffer.from("<html><script>"))).toBeNull(); expect(sniff(Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0, 0, 0, 0, 0]))).toBe("image/png"); });
 test("live mode refuses to start with development settings", () => { const p = checkEnv({ ...env, APP_MODE: "live" }).join("\n"); for (const w of ["APP_SECRET", "https", "database passwords", "fictional", "TRUST_PROXY_HEADER"]) expect(p).toContain(w); expect(checkEnv({ ...env, PAYMENTS_LIVE: true })[0]).toContain("demo"); expect(checkEnv({ ...env, BUSINESS_PROVIDER: "google", GOOGLE_PLACES_API_KEY: "x" })[0]).toContain("licence"); });
+test("a live site accepts only real payments", () => {
+  const o = (APP_MODE: "demo" | "live", PAYMENT_PROVIDER: "sandbox" | "stripe", PAYMENTS_LIVE: boolean) => paymentsOpenFor({ APP_MODE, PAYMENT_PROVIDER, PAYMENTS_LIVE });
+  expect([o("demo", "sandbox", false), o("demo", "stripe", false), o("live", "stripe", true)]).toEqual([true, true, true]); expect([o("live", "sandbox", false), o("live", "sandbox", true), o("live", "stripe", false)]).toEqual([false, false, false]);
+});

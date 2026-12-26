@@ -43,6 +43,12 @@ The last command before starting prints a one-time password. Log in at once and 
 
 **Schedule backups:** see [BACKUP_RECOVERY.md](BACKUP_RECOVERY.md).
 
+## Going live before Stripe is ready
+
+This works as an early-access launch: real accounts, profiles, search, offers and agreements, but **no payments**. In live mode the app refuses test payments, so nobody can mark a booking as paid. Payments open only with `PAYMENT_PROVIDER=stripe` and `PAYMENTS_LIVE=true`.
+
+Settings that differ from staging: `APP_MODE=live`, `BUSINESS_PROVIDER=photon` (or `google` with `MAP_RENDERER=google`), `PAYMENT_PROVIDER=sandbox`, `PAYMENTS_LIVE=false`, a new `SANDBOX_WEBHOOK_SECRET`, `EMAIL_PROVIDER=resend` with a verified sending domain, `SHEETS_PROVIDER=off`. Without working email, people cannot confirm their address, so they cannot send offers or reset a password. Use a new, empty database and load it **without** `--demo`.
+
 ## Releasing a new version
 
 On the server: `deploy/release.sh <tag>`. It backs up, updates the database, starts the new version and checks it. If the check fails it goes back to the old one.

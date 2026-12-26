@@ -75,6 +75,10 @@ const stripe: PaymentProvider = {
   },
 };
 export const paymentProvider = () => ({ sandbox, stripe })[env.PAYMENT_PROVIDER];
-export const providerById = (id: string) => { const p = ({ sandbox, stripe } as Record<string, PaymentProvider>)[id]; if (!p || id !== env.PAYMENT_PROVIDER) throw bad("Unknown payment provider."); return p; };
+export const providerById = (id: string) => { if (id === "sandbox") needPayments(); const p = ({ sandbox, stripe } as Record<string, PaymentProvider>)[id]; if (!p || id !== env.PAYMENT_PROVIDER) throw bad("Unknown payment provider."); return p; };
 /** Supported payout and charge currencies are a payment matter, separate from which countries can be searched. */
-export const paymentsNote = () => env.PAYMENT_PROVIDER === "sandbox" ? "Test mode: no real money moves." : env.PAYMENTS_LIVE ? null : "Stripe test mode: no real money moves.";
+/** On a live site only real payments count. A test payment there would let a brand mark a booking as paid for free. */
+export const paymentsOpenFor = (e: Pick<typeof env, "APP_MODE" | "PAYMENT_PROVIDER" | "PAYMENTS_LIVE">) => e.APP_MODE === "demo" || (e.PAYMENT_PROVIDER === "stripe" && e.PAYMENTS_LIVE);
+export const paymentsOpen = paymentsOpenFor(env);
+export const needPayments = () => { if (!paymentsOpen) throw new AppError(503, "payments_closed", "Payments are not open yet. Nothing has been charged, and work should not start until payment is made."); };
+export const paymentsNote = () => !paymentsOpen ? "Payments are not open yet. You can agree a booking now and pay once they open. Work should not start before then." : env.PAYMENT_PROVIDER === "sandbox" ? "Test mode: no real money moves." : env.PAYMENTS_LIVE ? null : "Stripe test mode: no real money moves.";
