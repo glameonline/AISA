@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <main className="mx-auto max-w-lg px-4 py-24 text-center"><h1>Something went wrong</h1><p className="mt-2 text-muted">Your work is safe. Please try again. If it keeps happening, contact us.</p><div className="mt-6 flex justify-center gap-3"><button className="btn-primary" onClick={reset}>Try again</button><a className="btn-plain" href="/contact">Contact us</a></div></main>; }

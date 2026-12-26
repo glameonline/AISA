@@ -80,19 +80,15 @@ export const midSentence = (s: string) => (/^(Chinese|Pakistani|Indian|Italian|[
 
 /** One factual sentence built only from stored data. */
 export function explain(brief: Brief, c: Candidate, f: Record<Factor, number>, outside: boolean): string {
-  const miles = c.distanceM == null ? null : Math.max(1, Math.round(c.distanceM / MILE));
-  const topic = midSentence(c.nicheLabels[0] ?? "");
-  const why: string[] = [];
+  const topic = midSentence(c.nicheLabels[0] ?? ""), why: string[] = [];
   if (topic) why.push(f.content >= 0.6 ? `specialises in ${topic}` : `covers ${topic}`);
-  if (f.audience >= 0.6 && Object.keys(c.audienceCountries).length) {
-    const share = Math.round(100 * brief.targetCountries.reduce((s, k) => s + (c.audienceCountries[k] ?? 0), 0));
-    why.push(`has ${share}% of their ${c.audienceSource === "verified_api" ? "" : "reported "}audience in your target country`);
-  } else if (f.budget >= 0.65 && brief.budgetGbp) why.push("fits comfortably within your budget");
-  else if (c.ratingCount >= 3 && (c.ratingAvg ?? 0) >= 4.5) why.push(`is rated ${c.ratingAvg!.toFixed(1)} by past brands`);
+  const share = Math.round(100 * brief.targetCountries.reduce((s, k) => s + (c.audienceCountries[k] ?? 0), 0));
+  if (f.audience >= 0.6 && share > 0) why.push(`${share}% of their ${c.audienceSource === "verified_api" ? "" : "reported "}audience is in your target country`);
+  else if (f.budget >= 0.65 && brief.budgetGbp) why.push("their price is well within your budget");
+  else if (c.ratingCount >= 3 && (c.ratingAvg ?? 0) >= 4.5) why.push(`past brands rate them ${c.ratingAvg!.toFixed(1)} out of 5`);
   if (!why.length) return "Meets your filters. There is not enough data yet for a stronger recommendation.";
-  const label = brief.businessLabel ? ` for your ${brief.businessLabel}` : "";
-  const tail = brief.mode === "remote" || miles == null ? "" : outside ? `, despite being about ${miles} miles away` : `, about ${miles} ${miles === 1 ? "mile" : "miles"} away`;
-  return `${f.content >= 0.6 ? "Recommended" : "Suggested"}${label}: this creator ${why.slice(0, 2).join(" and ")}${tail}.`;
+  const text = why.slice(0, 2).join(", and ");
+  return outside ? `Further away, but a stronger fit: ${text}.` : `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 
 /**
