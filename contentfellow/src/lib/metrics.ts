@@ -17,12 +17,12 @@ export async function adminMetrics(demo: boolean) {
     from generate_series(date_trunc('week', now()) - interval '7 weeks', date_trunc('week', now()), interval '1 week') w`;
   return { ...(m as Record<string, number>), money, weekly } as Record<string, number> & { money: typeof money; weekly: typeof weekly };
 }
-export async function orgAnalytics(v: Viewer) {
+export async function orgAnalytics(v: Viewer, limit = 100) {
   const brand = v.org!.kind === "brand" || v.org!.kind === "agency";
   return asUser({ userId: v.userId, orgId: v.org!.id }, async (sql) => ({
     totals: await sql`select f.currency, count(*)::int as n, sum(${brand ? sql`f.brand_total_minor` : sql`f.creator_net_minor`})::bigint as amount, sum((b.report->>'views')::bigint) as views, sum((b.report->>'clicks')::bigint) as clicks, sum(case when b.report->>'views' is not null then ${brand ? sql`f.brand_total_minor` : sql`f.creator_net_minor`} end)::bigint as amount_with_views
       from bookings b join fee_snapshots f on f.id = b.fee_id where b.state not in ('awaiting_contract','awaiting_payment','cancelled','refunded') group by f.currency`,
-    rows: await sql`select b.id, b.public_id, c.display_name as creator, b.state, f.currency, ${brand ? sql`f.brand_total_minor` : sql`f.creator_net_minor`} as amount, b.report, b.published_url, b.created_at from bookings b join creators c on c.id = b.creator_id join fee_snapshots f on f.id = b.fee_id order by b.created_at desc limit 100`,
+    rows: await sql`select b.id, b.public_id, c.display_name as creator, b.state, f.currency, ${brand ? sql`f.brand_total_minor` : sql`f.creator_net_minor`} as amount, b.report, b.published_url, b.created_at from bookings b join creators c on c.id = b.creator_id join fee_snapshots f on f.id = b.fee_id order by b.created_at desc limit ${limit}`,
   }));
 }
 export const countEvent = (name: string, path = "") => sys`insert into page_events (name, path, hits) values (${name}, ${path.slice(0, 200)}, 1) on conflict (day, name, path) do update set hits = page_events.hits + 1`;

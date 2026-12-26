@@ -60,6 +60,7 @@ Visitors get 72 results per search and 600 searches a day. After that the answer
 | `POST /api/deals`, `/api/deals/{id}` | Both | offer, instant; accept, decline, counter, withdraw (needs the `termsHash` you saw) |
 | `POST /api/bookings/{id}` | Both | sign, pay, submit, request_revision, approve, publish, complete, cancel, dispute, review |
 | `GET, POST /api/campaigns`, `POST, PUT /api/campaigns/{id}` | Both | Create, edit, send for approval, apply, invite |
+| `GET /api/report` | Members | Own results as a CSV file |
 | `/api/conversations`, `/api/uploads`, `/api/files/{id}`, `/api/saved`, `/api/plan`, `/api/notifications`, `/api/orgs`, `/api/payouts`, `/api/privacy` | Members | Chat, files, lists, planner, alerts, accounts, payout set-up, my data |
 | `POST /api/admin/{action}` | Staff with two-step login | See ADMIN_OPERATIONS.md |
 | `POST /api/webhooks/{provider}` | Payment provider | Signed messages, 5-minute limit, each handled once |

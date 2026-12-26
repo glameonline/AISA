@@ -24,8 +24,9 @@ Visitors can search without an account. They need a free one to save, message or
 | Campaigns | Drafts, templates, staff approval, invitations, applications, planner that builds a mix within a budget |
 | Deals | Offers and counter-offers in versions, expiry, one agreement both sides sign, extra charges for travel, licence and exclusivity |
 | Bookings | Agreement → pay → create → review → publish → finish, with revisions, disputes and refunds |
+| Results | Views, clicks and cost per booking, printable or as a spreadsheet |
 | Money | Pounds, US dollars and euros, fixed fees per booking, invoices, statements, payout hold after bank changes |
-| Creators | Several channels, 6 topics, packages, private lowest price, dates away, public media kit, hide my name |
+| Creators | Several channels, 6 topics, packages with price guidance from similar creators, private lowest price, dates away, public media kit, hide my name |
 | Agencies | Several brands or creators under one login, team invitations |
 | Messages | In-app chat with contact details hidden until a booking exists, files, blocking, reporting |
 | Admin | Approvals, money, disputes, imports, pages, categories, prices, integrations, staff, Muse access, privacy requests |

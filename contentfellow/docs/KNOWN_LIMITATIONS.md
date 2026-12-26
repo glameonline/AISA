@@ -19,6 +19,19 @@ Stripe, Google Places, Google Maps, Photon, Google Sheets, Resend, Anthropic and
 | Automatic fake-follower check | Staff judgement and warnings |
 | Reminders to people whose data was imported | You must tell them yourself |
 
+Optional extras from the specification that were left out so the core stayed simple:
+
+| Extra | What there is today |
+| --- | --- |
+| Referral programmes, discount codes | Nothing yet |
+| Paying several creators in one checkout | Each booking is paid by itself |
+| Automatic affiliate tracking | Affiliate campaigns can be created. Clicks and sales are typed in by the creator |
+| Automatic repeat bookings | "Recurring" can be chosen on a campaign. Each booking is still made by hand |
+| Audience overlap, competitor sponsorships, market trends | The planner estimates views and cost. For the rest there is no reliable data for them yet |
+| Guardians for under-18s | Under-18s cannot register |
+| Meaning-based search (pgvector) | Keywords and related topics, plus optional AI |
+| Other language versions (hreflang) | English only, so not needed yet |
+
 ## Works, but know this
 
 - **Places:** 234,908 places of 500 people or more. No postcodes until you load them (MAP_INTEGRATION.md). Short words can show a faraway city first ("burn"), so type more letters or pick a country. Search in non-Latin letters works for main cities, but the order can be odd.

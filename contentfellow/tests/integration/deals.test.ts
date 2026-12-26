@@ -1,6 +1,7 @@
 import { beforeAll, expect, test } from "vitest";
 import { bookAndPay, booking, BASE, Client, latestOffer, liveCreator, PASSWORD, signUp, staff, terms } from "../support/client";
 import { asUser, sys } from "@/lib/db";
+import { priceGuide } from "@/lib/price-guide";
 import { sign } from "@/lib/payments";
 import { releasePayout } from "@/lib/bookings";
 import { env } from "@/lib/env";
@@ -59,3 +60,12 @@ test("messages hide contact details, count as unread, and stop when blocked", as
   await c.ok(`/api/conversations/${id}`, { action: "block" }); await brand.fails(`/api/conversations/${id}`, { action: "send", body: "Hello again" }, 403);
 });
 test("instant booking only works when the creator allows it", async () => { const c = await liveCreator("Instant"); await c.ok("/api/creator", { action: "package", kind: "youtube_integration", title: "Video mention", description: "One mention", priceType: "fixed", priceMinor: 12_000, currency: "GBP", deliveryDays: 5, revisions: 1, usageRights: "", extras: {}, active: true }); const [p] = await sys`select id from packages where creator_id = ${c.creatorId}`; await brand.fails("/api/deals", { action: "instant", packageId: p.id }, 400); await sys`update creators set instant_book = true where id = ${c.creatorId}`; const r = await brand.ok("/api/deals", { action: "instant", packageId: p.id }); expect(await booking(r.bookingId)).toMatchObject({ state: "awaiting_contract", subtotal_minor: 12_000 }); });
+test("results download as a safe spreadsheet, for the right account only", async () => {
+  const r = await brand.raw("GET", "/api/report"), t = await r.text(); expect(r.status).toBe(200); expect(r.headers.get("content-type")).toContain("text/csv"); expect(r.headers.get("cache-control")).toContain("no-store"); expect(t).toContain('"Booking","Creator","Status"'); expect(t.split("\r\n").length).toBeGreaterThan(2);
+  const other = await signUp("brand", "Empty Report"); expect((await (await other.raw("GET", "/api/report")).text()).trim().split("\r\n")).toHaveLength(1); expect((await new Client().raw("GET", "/api/report")).status).toBe(401);
+});
+test("price guidance needs five similar creators and never uses private prices", async () => {
+  const me = await liveCreator("Guide Me"), size = 777_000_000; const pack = async (id: string, price: number) => { await sys`update channels set followers = ${size} where creator_id = ${id}`; await sys`delete from packages where creator_id = ${id}`; await sys`insert into packages (creator_id, kind, title, price_type, price_minor, currency) values (${id}, 'podcast_read', 'Podcast mention', 'fixed', ${price}, 'GBP')`; };
+  await pack(me.creatorId, 999_900); for (const p of [10_000, 20_000, 30_000, 40_000]) await pack((await liveCreator("Peer")).creatorId, p); expect((await priceGuide(me.creatorId, "GBP")).podcast_read).toBeUndefined();
+  await pack((await liveCreator("Peer")).creatorId, 50_000); expect((await priceGuide(me.creatorId, "GBP")).podcast_read).toEqual({ low: 20_000, mid: 30_000, high: 40_000, n: 5 });
+});

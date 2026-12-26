@@ -2,8 +2,8 @@
 
 Made by `npm run docs` from the test tools' own result files, not typed by hand.
 
-- Run: 2026-12-26 03:27 UTC, on commit 0e016ab or its direct successor
-- Automated tests: **138 passed, 0 failed**
+- Run: 2026-12-26 03:48 UTC, on commit f8260ee or its direct successor
+- Automated tests: **142 passed, 0 failed**
 - Where: production build, PostgreSQL 16 with PostGIS, Chromium at desktop and phone size
 - **Outside services: every one was a stand-in.** No test used a live Stripe, Google, AI, email or social media account. "Passed" below never means a live connection was proven.
 
@@ -26,7 +26,7 @@ Made by `npm run docs` from the test tools' own result files, not typed by hand.
 | 13 | Clicking a pin opens a compact preview. | Passed | 2 automated (browser, desktop, browser, mobile) |
 | 14 | Relevant platform logos appear correctly. | Passed | 2 automated (browser, desktop, browser, mobile) |
 | 15 | Clicking a preview opens a full profile. | Passed | 2 automated (browser, desktop, browser, mobile) |
-| 16 | AI distinguishes a burger restaurant from a general restaurant. | Passed | 4 automated (unit, browser, desktop, browser, mobile) |
+| 16 | AI distinguishes a burger restaurant from a general restaurant. | Passed | 4 automated (unit, browser, desktop, browser, mobile). Tested with the built-in rules and AI switched off. No live AI model was called |
 | 17 | Creator classification distinguishes burger reviewers from Chinese food reviewers. | Passed | 3 automated (unit, API and database) |
 | 18 | A stronger relevant creator outside the preferred radius can be recommended when Smart Search is enabled. | Passed | 4 automated (unit, API and database, browser, desktop, browser, mobile) |
 | 19 | Strict radius mode never returns outside-radius results. | Passed | 3 automated (API and database, browser, desktop, browser, mobile) |
@@ -42,7 +42,7 @@ Made by `npm run docs` from the test tools' own result files, not typed by hand.
 | 29 | Platform commissions are calculated correctly. | Passed | 7 automated (unit, API and database) |
 | 30 | Admin can configure commission rates. | Passed | 1 automated (API and database) |
 | 31 | Creators can manage multiple channels. | Passed | 1 automated (API and database) |
-| 32 | Mobile and desktop interfaces work correctly. | Passed | 4 automated (browser, desktop, browser, mobile) |
+| 32 | Mobile and desktop interfaces work correctly. | Passed | 5 automated (browser, desktop, browser, mobile) |
 | 33 | Registration creates a secure database record. | Passed | 1 automated (API and database) |
 | 34 | Dashboard totals update automatically. | Passed | 1 automated (API and database) |
 | 35 | Admin receives an in-app registration notification. | Passed | 1 automated (API and database) |
@@ -163,6 +163,7 @@ npm run scan:secrets && npm audit && npm run lint && npm run typecheck
 | [AT-47] importing creators finds repeats, refuses bad rows, and never marks anyone verified | API and database | Passed |
 | [AT-60] Muse: scoped tokens, no personal data, and sensitive changes wait for a person | API and database | Passed |
 | [AT-62] [AT-64] AI is optional: failures fall back, answers are cached, cost is recorded, hidden instructions stay data | API and database | Passed |
+| audit entries cannot be changed or deleted, and only old ones expire | API and database | Passed |
 | [AT-52] an encrypted backup restores completely, with its security rules, and refuses a wrong key or damage | API and database | Passed |
 | [AT-25] [AT-26] [AT-27] any budget, any rate, and offers go back and forth until both agree | API and database | Passed |
 | an expired offer cannot be accepted | API and database | Passed |
@@ -174,6 +175,8 @@ npm run scan:secrets && npm audit && npm run lint && npm run typecheck
 | [AT-41] [AT-43] another business cannot see or change a deal, booking, invoice, chat or campaign | API and database | Passed |
 | messages hide contact details, count as unread, and stop when blocked | API and database | Passed |
 | instant booking only works when the creator allows it | API and database | Passed |
+| results download as a safe spreadsheet, for the right account only | API and database | Passed |
+| price guidance needs five similar creators and never uses private prices | API and database | Passed |
 | demo people, brands and campaigns never appear in live mode | API and database | Passed |
 | [AT-55] [AT-56] [AT-57] public pages are open to search and AI crawlers; private, thin and widget pages are not | API and database | Passed |
 | [AT-54] real profiles carry matching profile markup without private details | API and database | Passed |
@@ -239,4 +242,5 @@ npm run scan:secrets && npm audit && npm run lint && npm run typecheck
 | [AT-32] brand studio works at this screen size | browser, mobile | Passed |
 | [AT-32] creator studio works at this screen size | browser, mobile | Passed |
 | [AT-59] a widget pasted into another page loads and links back to the app | browser, mobile | Passed |
+| [AT-32] nothing is cut off on a very small phone with a wide font | browser, mobile | Passed |
 | [AT-2] [AT-3] [AT-25] [AT-27] [AT-28] two people join, negotiate, sign, pay in test mode, deliver and review | browser, desktop | Passed |

@@ -49,7 +49,7 @@ Admin also asks for a 6-digit code: run `npm run demo:code`. A code works once, 
 | `scripts` | Set-up, backup, restore, import, checks |
 | `integrations/react`, `public/widget.js` | Parts for contentfellow.com |
 | `deploy`, `Dockerfile`, `docker-compose.yml` | Running it on a server |
-| `tests` | 138 automated tests |
+| `tests` | 142 automated tests |
 
 ## Documents
 
