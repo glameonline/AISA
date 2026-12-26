@@ -38,12 +38,10 @@ export const tierOf = (f: number, tiers: { slug: string; min_followers: number |
 const publicColumns = (sql: Tx) => sql`c.id, c.slug, c.display_name, c.headline, c.avatar_upload_id, c.creator_type, c.country_code, co.name as country, p.name as city,
   st_y(c.geog::geometry) as lat, st_x(c.geog::geometry) as lon, c.travel_radius_km, c.currency, c.starting_minor, c.audience, c.availability, c.name_public, c.links_public, c.instant_book,
   c.featured_until, c.claim, c.verification, c.rating_avg, c.rating_count, c.completed_bookings, c.cancelled_bookings, c.is_demo, ch.channels, n.niches`;
-const joins = (sql: Tx, platforms?: string[]) => sql`left join places p on p.id = c.place_id left join countries co on co.code = c.country_code
-  join lateral (select coalesce(jsonb_agg(jsonb_build_object('platform', x.platform, 'handle', x.handle, 'url', x.url, 'followers', x.followers, 'avgViews', x.avg_views, 'engagement', x.engagement_rate, 'source', x.metric_source, 'at', x.metrics_at) order by x.followers desc nulls last), '[]') as channels,
-      max(x.followers) filter (where ${platforms?.length ? sql`x.platform = any(${platforms})` : sql`true`}) as top_followers,
-      max(x.avg_views) filter (where ${platforms?.length ? sql`x.platform = any(${platforms})` : sql`true`}) as top_views, max(x.engagement_rate) as top_eng, array_agg(x.platform) as platforms
+const joins = (sql: Tx) => sql`left join places p on p.id = c.place_id left join countries co on co.code = c.country_code
+  join lateral (select coalesce(jsonb_agg(jsonb_build_object('platform', x.platform, 'handle', x.handle, 'url', x.url, 'followers', x.followers, 'avgViews', x.avg_views, 'engagement', x.engagement_rate, 'source', x.metric_source, 'at', x.metrics_at) order by x.followers desc nulls last), '[]') as channels
     from channels x where x.creator_id = c.id) ch on true
-  join lateral (select coalesce(jsonb_agg(jsonb_build_object('niche', y.niche, 'primary', y.is_primary, 'confidence', y.confidence) order by y.is_primary desc, y.confidence desc), '[]') as niches, array_agg(y.niche) as slugs from creator_niches y where y.creator_id = c.id) n on true`;
+  join lateral (select coalesce(jsonb_agg(jsonb_build_object('niche', y.niche, 'primary', y.is_primary, 'confidence', y.confidence) order by y.is_primary desc, y.confidence desc), '[]') as niches from creator_niches y where y.creator_id = c.id) n on true`;
 
 /** Spreads creators who share a city centre so their pins do not stack. Purely visual and always approximate. */
 function spread(id: string, lat: number, lon: number) {
@@ -91,23 +89,25 @@ export async function searchCreators(q: SearchQuery, who: Who | null) {
 
   const rows = await asUser(who, (sql) => {
     const pt = hasPoint ? sql`st_setsrid(st_makepoint(${q.lon!}, ${q.lat!}), 4326)::geography` : null;
-    return sql`select ${publicColumns(sql)}, ${pt ? sql`st_distance(c.geog, ${pt})` : sql`null::float8`} as dist
-      from creators c ${joins(sql, platforms)} where c.status = 'approved' and c.is_demo = ${isDemo}
+    const top = (col: ReturnType<typeof sql>) => sql`(select max(${col}) from channels x where x.creator_id = c.id ${platforms.length ? sql`and x.platform = any(${platforms})` : sql``})`;
+    // Choose who can match first, then load their cards: joining every card before the limit is slow with many creators.
+    return sql`with pick as materialized (select c.id from creators c where c.status = 'approved' and c.is_demo = ${isDemo}
       ${pt && reach != null ? sql`and st_dwithin(c.geog, ${pt}, ${reach})` : sql``}
       ${box ? sql`and c.geog::geometry && st_makeenvelope(${box[0]}, ${box[1]}, ${box[2]}, ${box[3]}, 4326)` : sql``}
       ${q.scope === "country" && q.country ? sql`and c.country_code = ${q.country}` : sql``}
       ${q.mode === "onsite" ? sql`and c.onsite_ok ${pt ? sql`and st_dwithin(c.geog, ${pt}, c.travel_radius_km * 1000.0)` : sql``}` : q.mode === "remote" ? sql`and c.remote_ok` : pt && radiusM ? sql`and (c.remote_ok or st_dwithin(c.geog, ${pt}, c.travel_radius_km * 1000.0))` : sql``}
-      ${platforms.length ? sql`and ch.platforms && ${platforms}` : sql``}
+      ${platforms.length ? sql`and exists (select 1 from channels x where x.creator_id = c.id and x.platform = any(${platforms}))` : sql``}
       ${formats.length ? sql`and exists (select 1 from packages k where k.creator_id = c.id and k.active and k.kind = any(${formats}))` : sql``}
       ${q.type ? sql`and c.creator_type = ${q.type}` : sql``}
-      ${tier ? sql`and ch.top_followers >= ${tier.min_followers ?? 0} and ch.top_followers <= ${tier.max_followers ?? 1e12}` : sql``}
-      ${q.minFollowers ? sql`and ch.top_followers >= ${q.minFollowers}` : sql``} ${q.minViews ? sql`and ch.top_views >= ${q.minViews}` : sql``} ${q.minEngagement ? sql`and ch.top_eng >= ${q.minEngagement / 100}` : sql``}
+      ${tier ? sql`and ${top(sql`followers`)} between ${tier.min_followers ?? 0} and ${tier.max_followers ?? 1e12}` : sql``}
+      ${q.minFollowers ? sql`and ${top(sql`followers`)} >= ${q.minFollowers}` : sql``} ${q.minViews ? sql`and ${top(sql`avg_views`)} >= ${q.minViews}` : sql``} ${q.minEngagement ? sql`and (select max(engagement_rate) from channels x where x.creator_id = c.id) >= ${q.minEngagement / 100}` : sql``}
       ${q.language ? sql`and ${q.language} = any(c.languages)` : sql``} ${q.verified ? sql`and c.verification = 'verified'` : sql``} ${q.available ? sql`and c.availability <> 'unavailable'` : sql``} ${q.instant ? sql`and c.instant_book` : sql``}
       ${q.audience ? sql`and coalesce((c.audience->'countries'->>${q.audience})::numeric, case when c.country_code = ${q.audience} then 0.5 else 0 end) >= 0.2` : sql``}
       ${q.by ? sql`and not exists (select 1 from unavailable_dates d where d.creator_id = c.id and d.starts <= current_date and d.ends >= ${q.by}::date)` : sql``}
       ${q.q ? sql`and c.name_public and c.display_name ilike ${"%" + q.q.replace(/[%_\\]/g, "") + "%"}` : sql``}
       ${budgetGbp ? sql`and (c.starting_minor is null or c.starting_minor / (select per_gbp from fx_rates where currency = c.currency) <= ${budgetGbp})` : sql``}
-      order by ${near.length ? sql`(n.slugs && ${near}) desc nulls last,` : sql``} ${pt ? sql`c.geog <-> ${pt}` : sql`c.rating_count desc, c.id`} limit ${CAP}`;
+      order by ${near.length ? sql`exists (select 1 from creator_niches y where y.creator_id = c.id and y.niche = any(${near})) desc,` : sql``} ${pt ? sql`c.geog <-> ${pt}` : sql`c.rating_count desc, c.id`} limit ${CAP})
+      select ${publicColumns(sql)}, ${pt ? sql`st_distance(c.geog, ${pt})` : sql`null::float8`} as dist from pick join creators c on c.id = pick.id ${joins(sql)}`;
   });
 
   const labels = new Map([...all.values()].map((n) => [n.slug, n.label]));

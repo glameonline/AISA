@@ -1,9 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo";
 @import "maplibre-gl/dist/maplibre-gl.css" layer(base);
 
 @theme {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --color-orange: #f97316;
   --color-orange-ink: #c2410c;
   --color-orange-soft: #fff4ec;
