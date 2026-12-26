@@ -74,7 +74,7 @@ export function checkEnv(e: Env): string[] {
   return p;
 }
 
-export const env: Env = schema.parse(process.env);
+export const env: Env = schema.parse(Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== "")));
 const problems = checkEnv(env);
 if (problems.length && !process.env.SKIP_ENV_CHECK) throw new Error("Configuration problems:\n- " + problems.join("\n- "));
 

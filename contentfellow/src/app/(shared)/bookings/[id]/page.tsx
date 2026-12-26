@@ -6,7 +6,7 @@ import { AppError } from "@/lib/errors";
 import { bookingActions, STATE_LABEL, type BookingState } from "@/lib/machines";
 import { money } from "@/lib/money";
 import { paymentsNote } from "@/lib/payments";
-import { Badge, dateText, Notice, PageHead, Section, timeText } from "@/components/ui";
+import { Badge, dateText, PageHead, Section, timeText } from "@/components/ui";
 import { ActionButton } from "@/components/client";
 import { DisputeButton, RateForm, ReviewButtons, SignBox, WorkForm } from "@/components/booking-actions";
 export const metadata = { title: "Booking" };

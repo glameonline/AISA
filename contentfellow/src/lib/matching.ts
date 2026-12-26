@@ -1,5 +1,4 @@
 import { nicheAffinity, type NicheRow } from "./classify";
-import { MILE } from "./units";
 
 export interface Weights { content: number; audience: number; budget: number; performance: number; geography: number; reliability: number }
 export type Factor = keyof Weights;

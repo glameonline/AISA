@@ -1,0 +1,40 @@
+# Nothing is deployed by a push. A person starts this, and the GitHub environment they choose must have required reviewers.
+# Set up once per environment (staging, production): secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS. See docs/DEPLOYMENT.md.
+name: ContentFellow release
+on:
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, production], default: staging, required: true }
+      tag: { description: "An existing image tag to release or roll back to. Empty builds this commit.", type: string, required: false }
+      confirm: { description: "For production, type: release to production", type: string, required: false }
+permissions: { contents: read }
+concurrency: { group: "cf-release-${{ inputs.environment }}" }
+jobs:
+  image:
+    if: inputs.tag == ''
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          repo="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr 'A-Z' 'a-z')/contentfellow"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --target app -t "$repo:$GITHUB_SHA" contentfellow && docker build --target worker -t "$repo-worker:$GITHUB_SHA" contentfellow
+          docker push "$repo:$GITHUB_SHA" && docker push "$repo-worker:$GITHUB_SHA"
+  release:
+    needs: image
+    if: ${{ !cancelled() && (needs.image.result == 'success' || inputs.tag != '') }}
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Check confirmation
+        env: { TARGET: "${{ inputs.environment }}", CONFIRM: "${{ inputs.confirm }}" }
+        run: '[ "$TARGET" != production ] || [ "$CONFIRM" = "release to production" ] || { echo "Type: release to production"; exit 1; }'
+      - name: Release
+        env: { HOST: "${{ secrets.DEPLOY_HOST }}", SSH_USER: "${{ secrets.DEPLOY_USER }}", KEY: "${{ secrets.DEPLOY_SSH_KEY }}", KNOWN: "${{ secrets.DEPLOY_KNOWN_HOSTS }}", TAG: "${{ inputs.tag || github.sha }}" }
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]{1,128}$ ]] || { echo "Invalid tag"; exit 1; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts; printf '%s\n' "$KEY" > ~/.ssh/key; chmod 600 ~/.ssh/key
+          ssh -i ~/.ssh/key -o StrictHostKeyChecking=yes "$SSH_USER@$HOST" "/srv/contentfellow/deploy/release.sh $TAG"

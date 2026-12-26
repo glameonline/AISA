@@ -1,0 +1,3669 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:470fc460-aed2-49f0-9999-7bcef3fc1fa2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T03:09:19.032Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "10.9.9"
+      }
+    ],
+    "component": {
+      "bom-ref": "contentfellow@0.1.0",
+      "type": "library",
+      "name": "contentfellow",
+      "version": "0.1.0",
+      "scope": "required",
+      "purl": "pkg:npm/contentfellow@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@anthropic-ai/sdk@1.25.0",
+      "type": "library",
+      "name": "@anthropic-ai/sdk",
+      "version": "1.25.0",
+      "scope": "required",
+      "author": "Anthropic",
+      "description": "The official TypeScript library for the Anthropic API",
+      "purl": "pkg:npm/%40anthropic-ai/sdk@1.25.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@anthropic-ai/sdk"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-1.25.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/anthropics/anthropic-sdk-typescript.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/anthropics/anthropic-sdk-typescript#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/anthropics/anthropic-sdk-typescript/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f8f051c4aeda98a50ac81a4fdf6a724ce6654ada209af05fdfa4417812b9a2c8d69a90aea6af59e85add37e522211ebe29dc1b091eb5f7a5161fd60e2408ae41"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@babel/runtime@7.29.20",
+      "type": "library",
+      "name": "@babel/runtime",
+      "version": "7.29.20",
+      "scope": "required",
+      "author": "The Babel Team",
+      "description": "babel's modular runtime helpers",
+      "purl": "pkg:npm/%40babel/runtime@7.29.20",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@babel/runtime"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.20.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/babel/babel.git"
+        },
+        {
+          "type": "website",
+          "url": "https://babel.dev/docs/en/next/babel-runtime"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/babel/babel/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "43bb907974765dfbaf12b559a643d047bd500c8b90ee33420e01110fc2562d6c9111c363dcc1879edf0332cb493e50a7c31e52c0d703b20ed907fe46a9c5be2d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@emnapi/runtime@1.11.3",
+      "type": "library",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "scope": "optional",
+      "author": "toyobayashi",
+      "description": "emnapi runtime",
+      "purl": "pkg:npm/%40emnapi/runtime@1.11.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@emnapi/runtime"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:extraneous",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/toyobayashi/emnapi.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/toyobayashi/emnapi#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/toyobayashi/emnapi/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5f3e13a72922ed7caba5b50ad6347502174075a5f2861638959de778ba1d9a1a6e59fcb63c040de41e3ab00894e2588e5c62e41f2a67fea53e8ef7d64826182c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@fontsource-variable/archivo@6.0.0",
+      "type": "library",
+      "name": "@fontsource-variable/archivo",
+      "version": "6.0.0",
+      "scope": "required",
+      "description": "Self-host the Archivo font.",
+      "purl": "pkg:npm/%40fontsource-variable/archivo@6.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@fontsource-variable/archivo"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@fontsource-variable/archivo/-/archivo-6.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/fontsource/font-files.git"
+        },
+        {
+          "type": "website",
+          "url": "https://fontsource.org/fonts/archivo"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/fontsource/font-files/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7562ede34d1b4ecbfbdb692f4876ed63cd9396363aceb7941098a3290b497dbad1de1bfd8ceff19273b4c2b6107a071601ed1899fdc71a38c9e9cb806f4d50c8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/colour@1.1.0",
+      "type": "library",
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "scope": "optional",
+      "description": "The ESM-only 'color' package made compatible for use with CommonJS runtimes",
+      "purl": "pkg:npm/%40img/colour@1.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/colour"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/colour.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/lovell/colour#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/colour/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4ddefaabb8f9ee8fed2d57604bbe3a7180117d2cb193c8847d1c5ec0bf61e0e3336216d6e1301ca69974993e1ecaa5dd761e8bfe3c2833be66a3b8b16bfa4279"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/sharp-libvips-linux-x64@1.3.5",
+      "type": "library",
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "Prebuilt libvips and dependencies for use with sharp on Linux (glibc) x64",
+      "purl": "pkg:npm/%40img/sharp-libvips-linux-x64@1.3.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/sharp-libvips-linux-x64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp-libvips.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp-libvips/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dd5183b1118519589dcfa00878b598c4d968eb2662cd5904af43b77607b1eabb0d1ed0a6ea38088fa6ec7927ce6a69fc36afc7730e8967d4f14d3e404a3cbe4a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "type": "library",
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "Prebuilt libvips and dependencies for use with sharp on Linux (musl) x64",
+      "purl": "pkg:npm/%40img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/sharp-libvips-linuxmusl-x64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp-libvips.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp-libvips/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8ea2ae9433d9b9c2c9be71a122d03c878f1e22257c35b379a4f8587efd8a398000ec986e2922c8cab9215dc4a83a97931a9a7a33d00b10f591dd6483d6559316"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/sharp-linux-x64@0.35.6",
+      "type": "library",
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "Prebuilt sharp for use with Linux (glibc) x64",
+      "purl": "pkg:npm/%40img/sharp-linux-x64@0.35.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/sharp-linux-x64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cf7fd3cd5ec75b2d38bb260a27064fa1421b88a7858436427c36e74acf1089d717353f842169b94eabde60246a729377a6b759b06e2ba79f0899d3d95e678a41"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/sharp-linuxmusl-x64@0.35.6",
+      "type": "library",
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "Prebuilt sharp for use with Linux (musl) x64",
+      "purl": "pkg:npm/%40img/sharp-linuxmusl-x64@0.35.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/sharp-linuxmusl-x64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3d6e20892d4472427dc51b2c31aa81ca86a96e2a48947a9e8ac9de171cf231f7ba0f35a6ee5d27ecfffaa585e2b0d2951b46022e91a2d8eed21e56a9d2a9fb16"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@img/sharp-wasm32@0.35.6",
+      "type": "library",
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "Prebuilt sharp for use with WebAssembly",
+      "purl": "pkg:npm/%40img/sharp-wasm32@0.35.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@img/sharp-wasm32"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:extraneous",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ac79e495741125bcaa71b4972ba98a49ea7d33d5ccef4c6d89841fc26960ce5583817badcef0d744bf128b695895ebb2a56d5510da99a2ea6c88a244692d248e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND LGPL-3.0-or-later AND MIT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@mapbox/jsonlint-lines-primitives@2.0.3",
+      "type": "library",
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Zach Carter",
+      "description": "Validate JSON",
+      "purl": "pkg:npm/%40mapbox/jsonlint-lines-primitives@2.0.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@mapbox/jsonlint-lines-primitives"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@mapbox/jsonlint-lines-primitives/-/jsonlint-lines-primitives-2.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/mapbox/jsonlint.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/jsonlint#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "http://github.com/mapbox/jsonlint/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d12125695d2e331127c73061857f564ee3f251e32c00dfd24b48b5ead8ee6dae3f9a2a3adcc1bd9218c2d5ad090223c65c0c2fc26e147c725444237b9f2b9d42"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@mapbox/point-geometry@1.1.0",
+      "type": "library",
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "scope": "required",
+      "author": "Tom MacWright",
+      "description": "a point geometry with transforms",
+      "purl": "pkg:npm/%40mapbox/point-geometry@1.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@mapbox/point-geometry"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/mapbox/point-geometry.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/point-geometry"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/point-geometry/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "606701cf5720e004d70c233fef52fdc6f7a1e1dca77c699c2c3aae7d1fa7410cb77cac2c019b1677fc78eb6d7feae25a781f66c0e1c4ea13de0e05f3f6e56251"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@mapbox/tiny-sdf@2.3.0",
+      "type": "library",
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "scope": "required",
+      "author": "Vladimir Agafonkin",
+      "description": "Browser-side SDF font generator",
+      "purl": "pkg:npm/%40mapbox/tiny-sdf@2.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@mapbox/tiny-sdf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mapbox/tiny-sdf.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/tiny-sdf#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/tiny-sdf/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "801bdc34304107ae9b81062f9da27a264f9509a32656ae7e2194769163e2b13f3c67cb3490142dea17d58bc420456f15a60d14599cc1038652cb31c70be55e44"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@mapbox/unitbezier@1.0.0",
+      "type": "library",
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "scope": "required",
+      "description": "unit bezier curve interpolation",
+      "purl": "pkg:npm/%40mapbox/unitbezier@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@mapbox/unitbezier"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/mapbox/unitbezier.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/unitbezier"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/unitbezier/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7ea779d797e306600d2861ac436f3a1365af8ff5ef0c5a46cf0271ab8088ea3310b9ee8ecb4e2e08aa7e256285d34c514e693a704bb58cf27da77c6a1fc616a9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@mapbox/vector-tile@3.0.0",
+      "type": "library",
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "scope": "required",
+      "description": "Parses vector tiles",
+      "purl": "pkg:npm/%40mapbox/vector-tile@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@mapbox/vector-tile"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mapbox/vector-tile-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/vector-tile-js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/vector-tile-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "41fd744b5b881cc936d2b8bf215067a52f9eb1412455a4791dfb66cfcf234c89eba665a03c625f3dedcb5638e513beedacbc7cb47eaa8d31bbb961fd848abfd1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@maplibre/geojson-vt@7.1.1",
+      "type": "library",
+      "name": "@maplibre/geojson-vt",
+      "version": "7.1.1",
+      "scope": "required",
+      "author": "Vladimir Agafonkin",
+      "description": "Slice GeoJSON data into vector tiles efficiently",
+      "purl": "pkg:npm/%40maplibre/geojson-vt@7.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@maplibre/geojson-vt"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-7.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/maplibre/geojson-vt.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/maplibre/geojson-vt#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/maplibre/geojson-vt/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a3ab81e126bfe85718eb11f4ed8e7363b9877c396747e103c41d63b40a32bbe33fa4f85dc537c11bced3b0c6a417ec8ef7d70ecbb49925c48aaa4fcaf9086be2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@maplibre/maplibre-gl-style-spec@27.7.0",
+      "type": "library",
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "27.7.0",
+      "scope": "required",
+      "author": "MapLibre",
+      "description": "a specification for maplibre styles",
+      "purl": "pkg:npm/%40maplibre/maplibre-gl-style-spec@27.7.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@maplibre/maplibre-gl-style-spec"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-27.7.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/maplibre/maplibre-style-spec.git"
+        },
+        {
+          "type": "website",
+          "url": "https://maplibre.org/maplibre-style-spec/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/maplibre/maplibre-style-spec/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4733e96ce3c6c54d69c9c298303c67c3ecd8d52c2a322ed27b6789d3bcf18c4ff1060e313e4b7176f6b735d14106a415584fd188cab67b647f02f8bc31ba435a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@maplibre/mlt@1.6.1",
+      "type": "library",
+      "name": "@maplibre/mlt",
+      "version": "1.6.1",
+      "scope": "required",
+      "purl": "pkg:npm/%40maplibre/mlt@1.6.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@maplibre/mlt"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.6.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/maplibre/maplibre-tile-spec.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/maplibre/maplibre-tile-spec/#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/maplibre/maplibre-tile-spec/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ebde167830b2da9aa5adb818eb08cd2f3f885339203948bfdb17c38685d65d331c8a248f052f90ee0fca359a4dc20d6926525ed7674c43d21630788fba045bf2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "@maplibre/vt-pbf@4.3.5",
+      "type": "library",
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.5",
+      "scope": "required",
+      "author": "Anand Thakker",
+      "description": "Serialize mapbox vector tiles to binary protobufs in javascript.",
+      "purl": "pkg:npm/%40maplibre/vt-pbf@4.3.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@maplibre/vt-pbf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@maplibre/vt-pbf/-/vt-pbf-4.3.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/maplibre/vt-pbf.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/maplibre/vt-pbf#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/maplibre/vt-pbf/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "da5a221f2f431d1c4d8a1bf1e7d2754bcc65db17fbe43ced0508e4ad678188eeecbfbc8fd22f02acf1fdccdff1e7de003d69d033159eedd9e625a1bc31e797bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/env@16.5.3",
+      "type": "library",
+      "name": "@next/env",
+      "version": "16.5.3",
+      "scope": "required",
+      "author": "Next.js Team",
+      "description": "Next.js dotenv file loading",
+      "purl": "pkg:npm/%40next/env@16.5.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/env"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/env/-/env-16.5.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel/next.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel/next.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel/next.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9db1ba2d6507ce668e99c9517473160e54945ea9c27181a59c38d25825ade587ae28db1179cdc641a06e1ba99d2b594360f9c64e6e9ebab97ba9b238af069dc0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/safe-image-optimization@0.0.5",
+      "type": "library",
+      "name": "@next/safe-image-optimization",
+      "version": "0.0.5",
+      "scope": "required",
+      "description": "A safer image optimization library for Node.js, built on memory-safe Rust decoders",
+      "purl": "pkg:npm/%40next/safe-image-optimization@0.0.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/safe-image-optimization"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/safe-image-optimization/-/safe-image-optimization-0.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel-labs/next-safe-image-optimization.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2a5625184628f0973cd27d3440df5dd9400b3b957ddac93cfdbee2475fc0160544b6653e8172b9396092048b7e6b7fa350f7b8725397122f0b690b9754a11b2f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/safe-image-optimization-linux-x64-gnu@0.0.5",
+      "type": "library",
+      "name": "@next/safe-image-optimization-linux-x64-gnu",
+      "version": "0.0.5",
+      "scope": "optional",
+      "description": "The linux-x64-gnu worker binary for @next/safe-image-optimization.",
+      "purl": "pkg:npm/%40next/safe-image-optimization-linux-x64-gnu@0.0.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/safe-image-optimization-linux-x64-gnu"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-gnu/-/safe-image-optimization-linux-x64-gnu-0.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel-labs/next-safe-image-optimization.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "af104611205341d7e2b119a8f8581e4025653d6e4c40d2c6dc0e92491b1736f40a3bb2bde2379571ab8a342fead5754b6cbc4448123208497c1a7efae88a998b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/safe-image-optimization-linux-x64-musl@0.0.5",
+      "type": "library",
+      "name": "@next/safe-image-optimization-linux-x64-musl",
+      "version": "0.0.5",
+      "scope": "optional",
+      "description": "The linux-x64-musl worker binary for @next/safe-image-optimization.",
+      "purl": "pkg:npm/%40next/safe-image-optimization-linux-x64-musl@0.0.5",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/safe-image-optimization-linux-x64-musl"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/safe-image-optimization-linux-x64-musl/-/safe-image-optimization-linux-x64-musl-0.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel-labs/next-safe-image-optimization.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2848b86a691d21959c8e1b3ca75a1a76d73260c245733c209afdf2bb0a0215ebce7f55f65f3d2790cd73bba1c59f039440caa7ce931a0dc7310641a8bdb3eab6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/swc-linux-x64-gnu@16.5.3",
+      "type": "library",
+      "name": "@next/swc-linux-x64-gnu",
+      "version": "16.5.3",
+      "scope": "optional",
+      "purl": "pkg:npm/%40next/swc-linux-x64-gnu@16.5.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/swc-linux-x64-gnu"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.5.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel/next.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel/next.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel/next.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6b835a679edda64349766f3697eb731e1b792f33ee339ce51d0d5d41f0403f658c35244425cf43188df8407087b8a6fa8b90abaefb46d27c9a7934dd66830b30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/swc-linux-x64-musl@16.5.3",
+      "type": "library",
+      "name": "@next/swc-linux-x64-musl",
+      "version": "16.5.3",
+      "scope": "optional",
+      "purl": "pkg:npm/%40next/swc-linux-x64-musl@16.5.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@next/swc-linux-x64-musl"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel/next.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel/next.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel/next.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7d3469df29696137e580f4b498ae49234cd0569bb1db03bca6572e5c0fcd51bd50b2f7c67a31b8b904445ad8862f061e3d0cb5d942ff41bb541145cf11b082d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@node-rs/argon2@2.2.2",
+      "type": "library",
+      "name": "@node-rs/argon2",
+      "version": "2.2.2",
+      "scope": "required",
+      "description": "argon2-rust binding for Node.js",
+      "purl": "pkg:npm/%40node-rs/argon2@2.2.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@node-rs/argon2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@node-rs/argon2/-/argon2-2.2.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/napi-rs/node-rs.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/napi-rs/node-rs"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/napi-rs/node-rs/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "36d7653cf5ad4795380715f9106258cdaf9492535aa163919a468a08ca9ffe7c8a79758a57036df0a7d0a11a4d4fb381d43704c2678f69f3b8c19c96fac6df09"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@node-rs/argon2-linux-x64-gnu@2.2.2",
+      "type": "library",
+      "name": "@node-rs/argon2-linux-x64-gnu",
+      "version": "2.2.2",
+      "scope": "optional",
+      "description": "argon2-rust binding for Node.js",
+      "purl": "pkg:npm/%40node-rs/argon2-linux-x64-gnu@2.2.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@node-rs/argon2-linux-x64-gnu"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@node-rs/argon2-linux-x64-gnu/-/argon2-linux-x64-gnu-2.2.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/napi-rs/node-rs.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/napi-rs/node-rs"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/napi-rs/node-rs/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "50b5cbb3c50561900d97089138cec079c73166776bd9793722cb400eade3014867c15d96ef99b13014c005467eec074a4613cb3abc54efb3a09cc5a50e460942"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@node-rs/argon2-linux-x64-musl@2.2.2",
+      "type": "library",
+      "name": "@node-rs/argon2-linux-x64-musl",
+      "version": "2.2.2",
+      "scope": "optional",
+      "description": "argon2-rust binding for Node.js",
+      "purl": "pkg:npm/%40node-rs/argon2-linux-x64-musl@2.2.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@node-rs/argon2-linux-x64-musl"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@node-rs/argon2-linux-x64-musl/-/argon2-linux-x64-musl-2.2.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/napi-rs/node-rs.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/napi-rs/node-rs"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/napi-rs/node-rs/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ce08c8c1cf53c86a1d9fadaf19cfb7e831b016a555e5eecbf0fb5dd85416b81c5ee5a16b705c6fb431a7d7fa9f630a072efd3dbad82d47e44100f0977a9586dd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@stablelib/base64@1.0.1",
+      "type": "library",
+      "name": "@stablelib/base64",
+      "version": "1.0.1",
+      "scope": "required",
+      "author": "Dmitry Chestnykh",
+      "description": "Base64 encoding and decoding",
+      "purl": "pkg:npm/%40stablelib/base64@1.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@stablelib/base64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@stablelib/base64/-/base64-1.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/StableLib/stablelib.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/StableLib/stablelib/tree/master/packages/base64"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/StableLib/stablelib/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d5b9cf42a4b14ae737222e8c841caca160a0e7c8fdeda523b82499ac64a60f136ab72b488b493cbad51e9c0c1364de15e665d7606b15508f73781ab2fa304e49"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@swc/helpers@0.5.24",
+      "type": "library",
+      "name": "@swc/helpers",
+      "version": "0.5.24",
+      "scope": "required",
+      "author": "강동윤",
+      "description": "External helpers for the swc project.",
+      "purl": "pkg:npm/%40swc/helpers@0.5.24",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@swc/helpers"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/swc-project/swc.git"
+        },
+        {
+          "type": "website",
+          "url": "https://swc.rs"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/swc-project/swc/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ead717a38900f078063bb01599ac01e7b4588bfa6204f6151d570ee9d5e35fe499c3c1a81e68b6eb6b29e2fd876b690d3fd0b1f38a9e8b6ef24fe7e34b597182"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "baseline-browser-mapping@2.11.46",
+      "type": "library",
+      "name": "baseline-browser-mapping",
+      "version": "2.11.46",
+      "scope": "required",
+      "description": "A library for obtaining browser versions with their maximum supported Baseline feature set and Widely Available status.",
+      "purl": "pkg:npm/baseline-browser-mapping@2.11.46",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/baseline-browser-mapping"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.46.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/web-platform-dx/baseline-browser-mapping.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/web-platform-dx/baseline-browser-mapping#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/web-platform-dx/baseline-browser-mapping/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "264db89865733d205aa5cddce8141809f565d2eb4cfd3485da6e39aefecdef9d69cbd37a5f27eefa00f2017114c71444b2d8cb9a90a01eae2e718b9068ff4141"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bidi-js@1.1.0",
+      "type": "library",
+      "name": "bidi-js",
+      "version": "1.1.0",
+      "scope": "required",
+      "author": "Jason Johnston",
+      "description": "A JavaScript implementation of the Unicode Bidirectional Algorithm",
+      "purl": "pkg:npm/bidi-js@1.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/bidi-js"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bidi-js/-/bidi-js-1.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lojjic/bidi-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/lojjic/bidi-js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lojjic/bidi-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7d7d4e9e4d2d7553c2ee86cf581e446c9d73ecd5612eae26db164bab6617064c7331720646934c53cf27d043e05ac78a975d89ef35eceeaac3c4f2b8b11b367e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "caniuse-lite@1.0.30001835",
+      "type": "library",
+      "name": "caniuse-lite",
+      "version": "1.0.30001835",
+      "scope": "required",
+      "author": "Ben Briggs",
+      "description": "A smaller version of caniuse-db, with only the essentials!",
+      "purl": "pkg:npm/caniuse-lite@1.0.30001835",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/caniuse-lite"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001835.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/browserslist/caniuse-lite.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/browserslist/caniuse-lite#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/browserslist/caniuse-lite/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "206f6fd6fe130cc6dafeddc96750f5cf537eb765889058373a71db630291d2d81b15b0caf3a06360a505d6d3d5e00cd2112cefad210308f1ef36cea82f9a32c3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "client-only@0.0.1",
+      "type": "library",
+      "name": "client-only",
+      "version": "0.0.1",
+      "scope": "required",
+      "description": "This is a marker package to indicate that a module can only be used in Client Components.",
+      "purl": "pkg:npm/client-only@0.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/client-only"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://reactjs.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/facebook/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "215dcebb48d233366b777a59e3c9cb913f4303b020d699cfcda8908695bb73745b72aab3bf3cd5bbe2fc81fa8ca7ff08336310b528aa682c6badc7eef08f2b30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "commander@2.20.3",
+      "type": "library",
+      "name": "commander",
+      "version": "2.20.3",
+      "scope": "required",
+      "author": "TJ Holowaychuk",
+      "description": "the complete solution for node.js command-line programs",
+      "purl": "pkg:npm/commander@2.20.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/commander"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/tj/commander.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/tj/commander.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/tj/commander.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1a956498cf2f176bd05248f62ef6660f7e49c5e24e2c2c09f5c524ba0ca4da7ba16efdfe989be92d862dfb4f9448cc44fa88fe7b2fe52449e1670ef9c7f38c71"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "earcut@3.3.0",
+      "type": "library",
+      "name": "earcut",
+      "version": "3.3.0",
+      "scope": "required",
+      "author": "Volodymyr Agafonkin",
+      "description": "The fastest and smallest JavaScript polygon triangulation library for your WebGL apps",
+      "purl": "pkg:npm/earcut@3.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/earcut"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/earcut/-/earcut-3.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/mapbox/earcut.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/earcut#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/earcut/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "86066f0d31febffbca30f0bcdebd31ed488897f149797d3e386d7a20d7c89c4f4287ba32b4ee70ad8ab7a15c0f2d9dbee02c278e8dc36c0745558596dd528169"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fast-sha256@1.3.0",
+      "type": "library",
+      "name": "fast-sha256",
+      "version": "1.3.0",
+      "scope": "required",
+      "author": "Dmitry Chestnykh",
+      "description": "SHA-256, HMAC and PBKDF2 implementation with typed arrays for modern browsers and Node.js",
+      "purl": "pkg:npm/fast-sha256@1.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/fast-sha256"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fast-sha256/-/fast-sha256-1.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/dchest/fast-sha256-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/dchest/fast-sha256-js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/dchest/fast-sha256-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9f5d5118ffe5ad610523f6d677280bc6123ea557a8d59608570bef3e45bb6b397facecbe1771d8459d8ae73784f669a4850a69caff6c405c7424cf5469b9e93d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fflate@0.8.4",
+      "type": "library",
+      "name": "fflate",
+      "version": "0.8.4",
+      "scope": "required",
+      "author": "Arjun Barrett",
+      "description": "High performance (de)compression in an 8kB package",
+      "purl": "pkg:npm/fflate@0.8.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/fflate"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/101arrowz/fflate.git"
+        },
+        {
+          "type": "website",
+          "url": "https://101arrowz.github.io/fflate"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/101arrowz/fflate/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "df5ccb8ce79426ab0fbc56de1f8d87b496d6b03d72ba8aa6c7caa406bdf8ac2ec56d66cdf11f30745c9da172dc4f6cccf8b8ce757671510e9eee572e6f9beea1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "gl-matrix@3.4.4",
+      "type": "library",
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "scope": "required",
+      "description": "Javascript Matrix and Vector library for High Performance WebGL apps",
+      "purl": "pkg:npm/gl-matrix@3.4.4",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/gl-matrix"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/gl-matrix/-/gl-matrix-3.4.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/toji/gl-matrix.git"
+        },
+        {
+          "type": "website",
+          "url": "http://glmatrix.net"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/toji/gl-matrix/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "95ab529f20cdb7ff3361407a54827a3c28768c18c95fa8270eca0267b2f25bb1a4aab0f9d445b06bda82a068b18fc62a06d11340aff163b3a6a5317cc73d4375"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "json-schema-to-ts@3.1.1",
+      "type": "library",
+      "name": "json-schema-to-ts",
+      "version": "3.1.1",
+      "scope": "required",
+      "author": "Thomas Aribart",
+      "description": "Infer typescript types from your JSON schemas!",
+      "purl": "pkg:npm/json-schema-to-ts@3.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/json-schema-to-ts"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/json-schema-to-ts/-/json-schema-to-ts-3.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/ThomasAribart/json-schema-to-ts.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/ThomasAribart/json-schema-to-ts#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/ThomasAribart/json-schema-to-ts/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f835a0f230891b64c49e9cbb90e9bfeff031698a1a45b8d50782c564bc926655a7f1ec46b3703838b251f7ae9c56f536e8ded7f535b197e26cc3b77302a293ea"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "json-stringify-pretty-compact@4.0.0",
+      "type": "library",
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "scope": "required",
+      "author": "Simon Lydell",
+      "description": "The best of both `JSON.stringify(obj)` and `JSON.stringify(obj, null, indent)`.",
+      "purl": "pkg:npm/json-stringify-pretty-compact@4.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/json-stringify-pretty-compact"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/json-stringify-pretty-compact/-/json-stringify-pretty-compact-4.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lydell/json-stringify-pretty-compact.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/lydell/json-stringify-pretty-compact#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lydell/json-stringify-pretty-compact/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dc2359d839eba41c86f4daa3e97a3cbea6e34f817a37eb5be066f6f04480663619e72aaf99ce7a27efe4b88c2468030ec9b953421516ecfc4c9146fc437e8ddd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "kdbush@4.1.0",
+      "type": "library",
+      "name": "kdbush",
+      "version": "4.1.0",
+      "scope": "required",
+      "author": "Vladimir Agafonkin",
+      "description": "A very fast static 2D index for points based on kd-tree.",
+      "purl": "pkg:npm/kdbush@4.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/kdbush"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/kdbush/-/kdbush-4.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/mourner/kdbush.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mourner/kdbush#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mourner/kdbush/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7bdbeeaf3ad7250ac55fa724a473f76ef8f997ef429d8ce4c43367350d61d904ea756b1400981788a74635c39ad4463ce5d53c29b43ecff15d41d07b3fef727d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lucide-react@1.96.0",
+      "type": "library",
+      "name": "lucide-react",
+      "version": "1.96.0",
+      "scope": "required",
+      "author": "Eric Fennis",
+      "description": "A Lucide icon library package for React applications.",
+      "purl": "pkg:npm/lucide-react@1.96.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/lucide-react"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.96.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lucide-icons/lucide.git"
+        },
+        {
+          "type": "website",
+          "url": "https://lucide.dev"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lucide-icons/lucide/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "72d03b9d6220fb158f19964365bbe842ec1e966684d2314bbb8343ba329108bbc81f8f6057b2bf202d1e77e078e5878aa371b191dedc1276eea6cffd934ee187"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "maplibre-gl@6.23.1",
+      "type": "library",
+      "name": "maplibre-gl",
+      "version": "6.23.1",
+      "scope": "required",
+      "description": "BSD licensed community fork of mapbox-gl, a WebGL interactive maps library",
+      "purl": "pkg:npm/maplibre-gl@6.23.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/maplibre-gl"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.23.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/maplibre/maplibre-gl-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://maplibre.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/maplibre/maplibre-gl-js/issues/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f6f0167b222e81e107c69eb8fff6039a742633b8c4073a71af0ea2655ab062b0e8f014b3d7ff47e43cb73b395a8b3c0355a6445cfe697f706f34764e964326f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "minimist@1.2.8",
+      "type": "library",
+      "name": "minimist",
+      "version": "1.2.8",
+      "scope": "required",
+      "author": "James Halliday",
+      "description": "parse argument options",
+      "purl": "pkg:npm/minimist@1.2.8",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/minimist"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/minimistjs/minimist.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/minimistjs/minimist"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/minimistjs/minimist/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "db2c8047ca8190ddd8ba17896a7529582e54ddb6f9a2c0f2c0d07c4730d5943c031dba1c009bdeaaa8f5bbcf92543ee39164f8cafb070a95aaa96a80c5bd3308"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "murmurhash-js@1.0.0",
+      "type": "library",
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Gary Court",
+      "description": "Native JS murmur hash implementation",
+      "purl": "pkg:npm/murmurhash-js@1.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/murmurhash-js"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/murmurhash-js/-/murmurhash-js-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/mikolalysenko/murmurhash-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mikolalysenko/murmurhash-js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mikolalysenko/murmurhash-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4ef9a436192ff3272dd125414b2fa8f306335e3138673dcf09eb1b7ecf078825d775c4eea1c02916fd7551694d156298b0fda892aae16fb24d9529bd22706123"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "next@16.5.3",
+      "type": "library",
+      "name": "next",
+      "version": "16.5.3",
+      "scope": "required",
+      "description": "The React Framework",
+      "purl": "pkg:npm/next@16.5.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/next"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/next/-/next-16.5.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel/next.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://nextjs.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel/next.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "07bd1c46725c53a6d8b5334ea77740da4432a5343584bbea52f2aa2bf9ecb910d73a3e9d329b02dca2e4d80142137640336dbff594516e73a4ba89d0378935b4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pbf@5.2.1",
+      "type": "library",
+      "name": "pbf",
+      "version": "5.2.1",
+      "scope": "required",
+      "author": "Konstantin Kaefer",
+      "description": "a low-level, lightweight protocol buffers implementation in JavaScript",
+      "purl": "pkg:npm/pbf@5.2.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/pbf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pbf/-/pbf-5.2.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/mapbox/pbf.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mapbox/pbf"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/pbf/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e6ceb2ea0dda906305f7c79e99bfb74190164c2507ca8c78d1324ec1c638335c38d11be85eb7db454566634d919518843f213a29568cd31c5f178fb8be34894d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "postcss@8.5.23",
+      "type": "library",
+      "name": "postcss",
+      "version": "8.5.23",
+      "scope": "required",
+      "author": "Andrey Sitnik",
+      "description": "Tool for transforming styles with JS plugins",
+      "purl": "pkg:npm/postcss@8.5.23",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/postcss"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/postcss/postcss.git"
+        },
+        {
+          "type": "website",
+          "url": "https://postcss.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/postcss/postcss/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "839d39f3acebe1b666c0589395f94cbbc1346c34dbe48e607abb60c002a6b1d5254d022166dba7cd4943d564b3c1c5563e8015a6cac0eaf95f083ee85ef47082"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "postgres@4.3.0",
+      "type": "library",
+      "name": "postgres",
+      "version": "4.3.0",
+      "scope": "required",
+      "author": "Rasmus Porsager",
+      "description": "Fastest full featured PostgreSQL client for Node.js, Bun and Cloudflare Workers",
+      "purl": "pkg:npm/postgres@4.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/postgres"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/postgres/-/postgres-4.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/porsager/postgres.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/porsager/postgres#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/porsager/postgres/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b3336a4d711de09ee862d78bbf8db4076b83cf575572252e4b5e5a2e388951d2e66b7bd1a60c572605fa71b62200af017cb992c2185d9ea7bcc600b90ecbb2db"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "potpack@2.1.0",
+      "type": "library",
+      "name": "potpack",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Vladimir Agafonkin",
+      "description": "A tiny library for packing 2D rectangles (for sprite layouts)",
+      "purl": "pkg:npm/potpack@2.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/potpack"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/potpack/-/potpack-2.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mapbox/potpack.git"
+        },
+        {
+          "type": "website",
+          "url": "https://mapbox.github.io/potpack/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mapbox/potpack/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a5c6928507354a1ab4cbe13b1aa26abd98fc0d3b61595d4a78719d8b467a2008a7d8e8b72672c239fc270a8f38a9cf87029e76c13f672bd1fb140269e5ae3819"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "protocol-buffers-schema@3.6.1",
+      "type": "library",
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "scope": "required",
+      "author": "Mathias Buus",
+      "description": "No nonsense protocol buffers schema parser written in Javascript",
+      "purl": "pkg:npm/protocol-buffers-schema@3.6.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/protocol-buffers-schema"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/protocol-buffers-schema/-/protocol-buffers-schema-3.6.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mafintosh/protocol-buffers-schema.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mafintosh/protocol-buffers-schema"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mafintosh/protocol-buffers-schema/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "546d8aeb7220922bfda7bead93596295ccc42b5713fa40a32ad91d870d5d41957793721725b777a3a1e8f1bf732596874a74f684a7b823e39b997f70ea6e5299"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "quickselect@3.0.0",
+      "type": "library",
+      "name": "quickselect",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Vladimir Agafonkin",
+      "description": "A tiny and fast selection algorithm in JavaScript.",
+      "purl": "pkg:npm/quickselect@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/quickselect"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/quickselect/-/quickselect-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mourner/quickselect.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mourner/quickselect#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mourner/quickselect/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5dd8d402b6cae019b97cb2ef966e4aa5314e88e4e181f5962386b10190d683813fd2629d67223db4d11f76cdbba828b5cdefefc13475ea4be6986851adaddcda"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react@19.3.1",
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "scope": "required",
+      "description": "React is a JavaScript library for building user interfaces.",
+      "purl": "pkg:npm/react@19.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/react/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-dom@19.3.1",
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "scope": "required",
+      "description": "React package for working with the DOM.",
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-dom"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/react/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "require-from-string@2.0.2",
+      "type": "library",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Vsevolod Strukchinsky",
+      "description": "Require module from string",
+      "purl": "pkg:npm/require-from-string@2.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/require-from-string"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/floatdrop/require-from-string.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/floatdrop/require-from-string#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/floatdrop/require-from-string/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5dfd2759ee91b1ece214cbbe029f5b8a251b9a996ae92f7fa7eef0ed85cffc904786b5030d48706bebc0372b9bbaa7d9593bde53ffc36151ac0c6ed128bfef13"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "scheduler@0.28.0",
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "scope": "required",
+      "description": "Cooperative scheduler for the browser environment.",
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/scheduler"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/react/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "semver@7.8.6",
+      "type": "library",
+      "name": "semver",
+      "version": "7.8.6",
+      "scope": "optional",
+      "author": "GitHub Inc.",
+      "description": "The semantic version parser used by npm.",
+      "purl": "pkg:npm/semver@7.8.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/semver"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/npm/node-semver.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/npm/node-semver#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/npm/node-semver/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "sharp@0.35.6",
+      "type": "library",
+      "name": "sharp",
+      "version": "0.35.6",
+      "scope": "optional",
+      "author": "Lovell Fuller",
+      "description": "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, GIF, AVIF and TIFF images",
+      "purl": "pkg:npm/sharp@0.35.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/sharp"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/lovell/sharp.git"
+        },
+        {
+          "type": "website",
+          "url": "https://sharp.pixelplumbing.com"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/lovell/sharp/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e8c4f1dbf0622ad288aa6606e3d468be36b0f694a4fc233cc380f2ea03023c52b0f99a4afe2730209427106964233091f874b86ab501cf134ceac13d0a037278"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "simple-icons@16.41.0",
+      "type": "library",
+      "name": "simple-icons",
+      "version": "16.41.0",
+      "scope": "required",
+      "author": "Simple Icons Collaborators",
+      "description": "SVG icons for popular brands https://simpleicons.org",
+      "purl": "pkg:npm/simple-icons@16.41.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/simple-icons"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/simple-icons/-/simple-icons-16.41.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/simple-icons/simple-icons.git"
+        },
+        {
+          "type": "website",
+          "url": "https://simpleicons.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/simple-icons/simple-icons/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dbd9ce5168c394699c3e7d8838f6d846cbc30cf9d082d237587bf6166fc10f87957bcaed75ffa1d3bbf8ac011ca3407f8f1f47defb058cf6ca673adbcecff16d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "standardwebhooks@1.3.0",
+      "type": "library",
+      "name": "standardwebhooks",
+      "version": "1.3.0",
+      "scope": "required",
+      "author": "Standard Webhooks",
+      "description": "Standard Webhooks for TypeScript",
+      "purl": "pkg:npm/standardwebhooks@1.3.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/standardwebhooks"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/standardwebhooks/-/standardwebhooks-1.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/standard-webhooks/standard-webhooks.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries/javascript"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/standard-webhooks/standard-webhooks/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e56f6c9078ea026d9d940f705af8254cffa85f8ec95f89455d593568957bf931b5b27bd347841769580fb1c133bcec3d191ade79abccc1ba8478bf8c1a16470a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "styled-jsx@5.1.6",
+      "type": "library",
+      "name": "styled-jsx",
+      "version": "5.1.6",
+      "scope": "required",
+      "description": "Full CSS support for JSX without compromises",
+      "purl": "pkg:npm/styled-jsx@5.1.6",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/styled-jsx"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel/styled-jsx.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel/styled-jsx#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/vercel/styled-jsx/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a925720d378ca2d76f418a0758b346c111491c2fa2f99bdd051628b0e1600be5a0d6fc787eb376fd11bf340ed262aaaf28d2dfdfd3f62d2440da9bba9f45d864"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tinyqueue@3.0.0",
+      "type": "library",
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "scope": "required",
+      "description": "The smallest and simplest JavaScript priority queue",
+      "purl": "pkg:npm/tinyqueue@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tinyqueue"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tinyqueue/-/tinyqueue-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mourner/tinyqueue.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mourner/tinyqueue"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/mourner/tinyqueue/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8116bd830614dc40a6418bf796c96db39871b886bdd2f79a11cc4362ebb740638800433698e664547a78f00349baed42511b51747294058e4b9b5b4757eb03e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "topojson-client@3.1.0",
+      "type": "library",
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "scope": "required",
+      "author": "Mike Bostock",
+      "description": "Manipulate TopoJSON and convert it to GeoJSON.",
+      "purl": "pkg:npm/topojson-client@3.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/topojson-client"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/topojson-client/-/topojson-client-3.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/topojson/topojson-client.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/topojson/topojson-client"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/topojson/topojson-client/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eb4e6ec52e9b718c465f0f6a8bad97cab57a437c706e776369c866371bbc1d64ed54fc597c424df5f77f4994b5439e129f6cb44ccc8cc458ff70920da861eb2b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ts-algebra@2.0.0",
+      "type": "library",
+      "name": "ts-algebra",
+      "version": "2.0.0",
+      "scope": "required",
+      "author": "Thomas Aribart",
+      "description": "Types on steroids 💊",
+      "purl": "pkg:npm/ts-algebra@2.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/ts-algebra"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ts-algebra/-/ts-algebra-2.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/ThomasAribart/ts-algebra.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/ThomasAribart/ts-algebra#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/ThomasAribart/ts-algebra/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "14f02134f14cae4c33efa3fb71d8dd9a24a1c0cca765837a4a03ae8c3d6ead8e28366f343aef6831d99b478e4ba2d70a397a32ef04a61e444513a3316eb85e7f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tslib@2.9.1",
+      "type": "library",
+      "name": "tslib",
+      "version": "2.9.1",
+      "scope": "optional",
+      "author": "Microsoft Corp.",
+      "description": "Runtime library for TypeScript helper functions",
+      "purl": "pkg:npm/tslib@2.9.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tslib"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:extraneous",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/Microsoft/tslib.git"
+        },
+        {
+          "type": "website",
+          "url": "https://www.typescriptlang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Microsoft/TypeScript/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6b8531f552ae20c1ec392ec435b12aea12b66466084f6ed1b65d04e1e0fd2aac3184a89078c644ffdc5bdc8758c166923b220140b1318508170d3628882c6758"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "world-atlas@2.0.2",
+      "type": "library",
+      "name": "world-atlas",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Mike Bostock",
+      "description": "Pre-built TopoJSON from Natural Earth.",
+      "purl": "pkg:npm/world-atlas@2.0.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/world-atlas"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/topojson/world-atlas.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/topojson/world-atlas#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/topojson/world-atlas/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2177d5d2ac25297a5c933d458705d5c0a46388884e9d6b6d3ac926e42b7132c8e013f317018447589aa05cea4cf0891c3c1a179f24d4e651477186b90a11b42d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "zod@4.6.7",
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "scope": "required",
+      "author": "Colin McDonnell",
+      "description": "TypeScript-first schema declaration and validation library with static type inference",
+      "purl": "pkg:npm/zod@4.6.7",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/zod"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/colinhacks/zod.git"
+        },
+        {
+          "type": "website",
+          "url": "https://zod.dev"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/colinhacks/zod/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "83c5b60f6914e9af2e9ed734e777d7d6e5412b333bcaa0315bfdf3c24f37fba472176f9228eb95f9cd30043854c335753da19aa66647fab99c5333dffb7086c2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "zustand@5.1.1",
+      "type": "library",
+      "name": "zustand",
+      "version": "5.1.1",
+      "scope": "required",
+      "author": "Paul Henschel",
+      "description": "🐻 Bear necessities for state management in React",
+      "purl": "pkg:npm/zustand@5.1.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/zustand"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/pmndrs/zustand.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/pmndrs/zustand"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pmndrs/zustand/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "80569039903dd9b17b71d877cdd88beba5eeded5cfaa2493cc299005462a1b0c0e684517fa484ac897d8e2649ab883ae6767c9edfd36ae85931811706b96b472"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "contentfellow@0.1.0",
+      "dependsOn": [
+        "@anthropic-ai/sdk@1.25.0",
+        "@fontsource-variable/archivo@6.0.0",
+        "@node-rs/argon2@2.2.2",
+        "fflate@0.8.4",
+        "lucide-react@1.96.0",
+        "maplibre-gl@6.23.1",
+        "next@16.5.3",
+        "postgres@4.3.0",
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "simple-icons@16.41.0",
+        "topojson-client@3.1.0",
+        "world-atlas@2.0.2",
+        "zod@4.6.7"
+      ]
+    },
+    {
+      "ref": "@anthropic-ai/sdk@1.25.0",
+      "dependsOn": [
+        "zod@4.6.7",
+        "standardwebhooks@1.3.0",
+        "json-schema-to-ts@3.1.1"
+      ]
+    },
+    {
+      "ref": "@babel/runtime@7.29.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "@emnapi/runtime@1.11.3",
+      "dependsOn": [
+        "tslib@2.9.1"
+      ]
+    },
+    {
+      "ref": "@fontsource-variable/archivo@6.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@img/colour@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@img/sharp-libvips-linux-x64@1.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "@img/sharp-linux-x64@0.35.6",
+      "dependsOn": [
+        "@img/sharp-libvips-linux-x64@1.3.5"
+      ]
+    },
+    {
+      "ref": "@img/sharp-linuxmusl-x64@0.35.6",
+      "dependsOn": [
+        "@img/sharp-libvips-linuxmusl-x64@1.3.5"
+      ]
+    },
+    {
+      "ref": "@img/sharp-wasm32@0.35.6",
+      "dependsOn": [
+        "@emnapi/runtime@1.11.3"
+      ]
+    },
+    {
+      "ref": "@mapbox/jsonlint-lines-primitives@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "@mapbox/point-geometry@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@mapbox/tiny-sdf@2.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@mapbox/unitbezier@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@mapbox/vector-tile@3.0.0",
+      "dependsOn": [
+        "@mapbox/point-geometry@1.1.0",
+        "pbf@5.2.1"
+      ]
+    },
+    {
+      "ref": "@maplibre/geojson-vt@7.1.1",
+      "dependsOn": [
+        "@mapbox/point-geometry@1.1.0",
+        "kdbush@4.1.0"
+      ]
+    },
+    {
+      "ref": "@maplibre/maplibre-gl-style-spec@27.7.0",
+      "dependsOn": [
+        "@mapbox/jsonlint-lines-primitives@2.0.3",
+        "@mapbox/unitbezier@1.0.0",
+        "json-stringify-pretty-compact@4.0.0",
+        "minimist@1.2.8",
+        "quickselect@3.0.0",
+        "tinyqueue@3.0.0"
+      ]
+    },
+    {
+      "ref": "@maplibre/mlt@1.6.1",
+      "dependsOn": [
+        "@mapbox/point-geometry@1.1.0"
+      ]
+    },
+    {
+      "ref": "@maplibre/vt-pbf@4.3.5",
+      "dependsOn": [
+        "@mapbox/point-geometry@1.1.0",
+        "pbf@5.2.1"
+      ]
+    },
+    {
+      "ref": "@next/env@16.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "@next/safe-image-optimization@0.0.5",
+      "dependsOn": [
+        "@next/safe-image-optimization-linux-x64-gnu@0.0.5",
+        "@next/safe-image-optimization-linux-x64-musl@0.0.5"
+      ]
+    },
+    {
+      "ref": "@next/safe-image-optimization-linux-x64-gnu@0.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "@next/safe-image-optimization-linux-x64-musl@0.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "@next/swc-linux-x64-gnu@16.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "@next/swc-linux-x64-musl@16.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "@node-rs/argon2@2.2.2",
+      "dependsOn": [
+        "@node-rs/argon2-linux-x64-gnu@2.2.2",
+        "@node-rs/argon2-linux-x64-musl@2.2.2"
+      ]
+    },
+    {
+      "ref": "@node-rs/argon2-linux-x64-gnu@2.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@node-rs/argon2-linux-x64-musl@2.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "@stablelib/base64@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "@swc/helpers@0.5.24",
+      "dependsOn": []
+    },
+    {
+      "ref": "baseline-browser-mapping@2.11.46",
+      "dependsOn": []
+    },
+    {
+      "ref": "bidi-js@1.1.0",
+      "dependsOn": [
+        "require-from-string@2.0.2"
+      ]
+    },
+    {
+      "ref": "caniuse-lite@1.0.30001835",
+      "dependsOn": []
+    },
+    {
+      "ref": "client-only@0.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "commander@2.20.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "earcut@3.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "fast-sha256@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "fflate@0.8.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "gl-matrix@3.4.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "json-schema-to-ts@3.1.1",
+      "dependsOn": [
+        "@babel/runtime@7.29.20",
+        "ts-algebra@2.0.0"
+      ]
+    },
+    {
+      "ref": "json-stringify-pretty-compact@4.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "kdbush@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lucide-react@1.96.0",
+      "dependsOn": [
+        "react@19.3.1"
+      ]
+    },
+    {
+      "ref": "maplibre-gl@6.23.1",
+      "dependsOn": [
+        "@mapbox/point-geometry@1.1.0",
+        "@mapbox/tiny-sdf@2.3.0",
+        "@mapbox/unitbezier@1.0.0",
+        "@mapbox/vector-tile@3.0.0",
+        "@maplibre/geojson-vt@7.1.1",
+        "@maplibre/maplibre-gl-style-spec@27.7.0",
+        "@maplibre/mlt@1.6.1",
+        "@maplibre/vt-pbf@4.3.5",
+        "bidi-js@1.1.0",
+        "earcut@3.3.0",
+        "gl-matrix@3.4.4",
+        "kdbush@4.1.0",
+        "murmurhash-js@1.0.0",
+        "pbf@5.2.1",
+        "potpack@2.1.0",
+        "tinyqueue@3.0.0",
+        "zustand@5.1.1"
+      ]
+    },
+    {
+      "ref": "minimist@1.2.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "murmurhash-js@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "next@16.5.3",
+      "dependsOn": [
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "@next/env@16.5.3",
+        "@next/safe-image-optimization@0.0.5",
+        "@swc/helpers@0.5.24",
+        "baseline-browser-mapping@2.11.46",
+        "caniuse-lite@1.0.30001835",
+        "postcss@8.5.23",
+        "styled-jsx@5.1.6",
+        "sharp@0.35.6",
+        "@next/swc-linux-x64-gnu@16.5.3",
+        "@next/swc-linux-x64-musl@16.5.3"
+      ]
+    },
+    {
+      "ref": "pbf@5.2.1",
+      "dependsOn": [
+        "protocol-buffers-schema@3.6.1"
+      ]
+    },
+    {
+      "ref": "postcss@8.5.23",
+      "dependsOn": []
+    },
+    {
+      "ref": "postgres@4.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "potpack@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "protocol-buffers-schema@3.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "quickselect@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "react@19.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "react-dom@19.3.1",
+      "dependsOn": [
+        "react@19.3.1",
+        "scheduler@0.28.0"
+      ]
+    },
+    {
+      "ref": "require-from-string@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "scheduler@0.28.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "semver@7.8.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "sharp@0.35.6",
+      "dependsOn": [
+        "@img/colour@1.1.0",
+        "semver@7.8.6",
+        "@img/sharp-libvips-linux-x64@1.3.5",
+        "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+        "@img/sharp-linux-x64@0.35.6",
+        "@img/sharp-linuxmusl-x64@0.35.6"
+      ]
+    },
+    {
+      "ref": "simple-icons@16.41.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "standardwebhooks@1.3.0",
+      "dependsOn": [
+        "@stablelib/base64@1.0.1",
+        "fast-sha256@1.3.0"
+      ]
+    },
+    {
+      "ref": "styled-jsx@5.1.6",
+      "dependsOn": [
+        "react@19.3.1",
+        "client-only@0.0.1"
+      ]
+    },
+    {
+      "ref": "tinyqueue@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "topojson-client@3.1.0",
+      "dependsOn": [
+        "commander@2.20.3"
+      ]
+    },
+    {
+      "ref": "ts-algebra@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "tslib@2.9.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "world-atlas@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "zod@4.6.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "zustand@5.1.1",
+      "dependsOn": [
+        "react@19.3.1"
+      ]
+    }
+  ]
+}

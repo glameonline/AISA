@@ -1,0 +1,18 @@
+{
+  "about": "Prepared, not applied. Paste into Cloudflare > Security > WAF for app.contentfellow.com. Start every rule in Log mode on staging, then switch to the action shown.",
+  "managed_rulesets": ["Cloudflare Managed Ruleset", "Cloudflare OWASP Core Ruleset (paranoia 1, threshold 40)"],
+  "ssl": { "mode": "Full (strict)", "minimum_tls": "1.2", "hsts": "The app sends this header itself in live mode" },
+  "custom_rules": [
+    { "name": "Payment provider messages skip bot checks", "action": "skip", "expression": "http.request.uri.path eq \"/api/webhooks/stripe\" and http.request.method eq \"POST\"" },
+    { "name": "Only POST may reach webhooks", "action": "block", "expression": "starts_with(http.request.uri.path, \"/api/webhooks/\") and http.request.method ne \"POST\"" },
+    { "name": "Challenge risky admin visitors", "action": "managed_challenge", "expression": "starts_with(http.request.uri.path, \"/admin\") and cf.threat_score gt 5" },
+    { "name": "Block common scanners", "action": "block", "expression": "http.request.uri.path contains \"/wp-\" or http.request.uri.path contains \".php\" or http.request.uri.path contains \"/.env\" or http.request.uri.path contains \"/.git\"" },
+    { "name": "Keep good crawlers", "action": "skip", "expression": "cf.client.bot and not starts_with(http.request.uri.path, \"/api/\")" }
+  ],
+  "rate_limits": [
+    { "name": "Login and sign-up", "expression": "starts_with(http.request.uri.path, \"/api/auth/\")", "per_ip": 30, "seconds": 60, "action": "block", "minutes": 10 },
+    { "name": "Search", "expression": "http.request.uri.path in {\"/api/creators\" \"/api/campaigns\" \"/api/places\" \"/api/business/search\"}", "per_ip": 240, "seconds": 60, "action": "managed_challenge", "minutes": 1 }
+  ],
+  "cache": "Cache only /_next/static/*, /geo/* and /widget.js. Bypass everything else. The app marks private answers no-store.",
+  "origin": "Allow only Cloudflare addresses, or use Cloudflare Tunnel, and set TRUST_PROXY_HEADER=cf-connecting-ip. If the origin is reachable directly, visitors can fake that header."
+}

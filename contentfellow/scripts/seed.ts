@@ -5,7 +5,7 @@ import { PAGES } from "../data/pages";
 import { LOCAL, WORLD, type DemoCreator } from "../data/demo-creators";
 import { DEMO_BUSINESSES } from "../data/demo-businesses";
 import { closeDb, sys, type Tx } from "../src/lib/db";
-import { env, isDemo } from "../src/lib/env";
+import { isDemo } from "../src/lib/env";
 import { createSession, hashPassword, registerOrg, viewerFromToken, type Viewer } from "../src/lib/auth";
 import { encrypt, publicId } from "../src/lib/crypto";
 import { FORMATS } from "../src/lib/units";
@@ -13,7 +13,7 @@ import { openDeal, respond } from "../src/lib/deals";
 import { act, applyProviderEvent, leaveReview, signContract, startCheckout } from "../src/lib/bookings";
 import { applyToCampaign } from "../src/lib/campaigns";
 
-export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "Demo-Marketplace-2026";
+export const DEMO_PASSWORD = process.env.DEMO_PASSWORD || "Demo-Marketplace-2026";
 export const DEMO_TOTP = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"; // public on purpose; staff demo logins only
 
 export async function seedBase() {

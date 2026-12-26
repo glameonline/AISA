@@ -1,0 +1,48 @@
+name: ContentFellow checks
+on:
+  push: { paths: ["contentfellow/**", ".github/workflows/contentfellow*.yml"] }
+  pull_request: { paths: ["contentfellow/**", ".github/workflows/contentfellow*.yml"] }
+  schedule: [{ cron: "17 5 * * 1" }] # weekly, so newly published vulnerabilities are noticed
+permissions: { contents: read }
+concurrency: { group: "cf-${{ github.ref }}", cancel-in-progress: true }
+defaults: { run: { working-directory: contentfellow } }
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: contentfellow/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx vitest run --project unit
+      - run: npm run scan:secrets
+      - run: npm audit --audit-level=high
+      - run: pipx run njsscan --error-on-warning=false src || true # advisory; triage is in docs/SECURITY_TEST_REPORT.md
+      - run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: contentfellow/sbom.cdx.json }
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: contentfellow/package-lock.json }
+      - name: Database
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql-16 postgresql-16-postgis-3
+          sudo systemctl start postgresql
+          sudo -u postgres psql -c "create role cf_owner superuser login password 'cf_owner_dev'"
+      - run: npm ci
+      - run: npm run build
+      - run: npx vitest run --project integration
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: browser-tests, path: contentfellow/test-results, retention-days: 7 }

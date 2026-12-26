@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const demo = (process.env.APP_MODE ?? "demo") === "demo";
+const demo = (process.env.APP_MODE || "demo") === "demo";
 const https = (process.env.APP_URL ?? "").startsWith("https://");
 const google = process.env.MAP_RENDERER === "google";
-const styleOrigin = (() => { try { return new URL(process.env.MAP_STYLE_URL ?? "https://tiles.openfreemap.org/styles/positron").origin; } catch { return ""; } })();
+const styleOrigin = (() => { try { return new URL(process.env.MAP_STYLE_URL || "https://tiles.openfreemap.org/styles/positron").origin; } catch { return ""; } })();
 const PRIVATE = /^\/(brand|admin|deals|bookings|messages|account|sandbox|switch|login|register|verify|forgot|reset|api|embed|list)(\/|$)|^\/creator($|\/(sponsorships|deals|channels|packages|media-kit|campaigns|analytics|earnings|settings)(\/|$))/;
 
 export function proxy(req: NextRequest) {

@@ -3,9 +3,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import postgres from "postgres";
 
-export const OWNER_URL = process.env.OWNER_DATABASE_URL ?? "postgres://cf_owner:cf_owner_dev@localhost:5432/contentfellow";
-const APP_URL = process.env.APP_DATABASE_URL ?? "postgres://cf_app:cf_app_dev@localhost:5432/contentfellow";
-const SYS_URL = process.env.SYSTEM_DATABASE_URL ?? "postgres://cf_system:cf_system_dev@localhost:5432/contentfellow";
+export const OWNER_URL = process.env.OWNER_DATABASE_URL || "postgres://cf_owner:cf_owner_dev@localhost:5432/contentfellow";
+const APP_URL = process.env.APP_DATABASE_URL || "postgres://cf_app:cf_app_dev@localhost:5432/contentfellow";
+const SYS_URL = process.env.SYSTEM_DATABASE_URL || "postgres://cf_system:cf_system_dev@localhost:5432/contentfellow";
 
 export async function migrate() {
   const url = new URL(OWNER_URL);

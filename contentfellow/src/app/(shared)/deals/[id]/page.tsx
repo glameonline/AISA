@@ -12,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const d = await viewDeal(v, id).catch((e) => { if (e instanceof AppError) notFound(); throw e; });
   if (d.bookingId && d.deal.status === "agreed") redirect(`/bookings/${d.bookingId}`);
-  const o = d.offers[0], open = o.status === "open" && new Date(o.expires_at) > new Date(), mine = o.made_by === d.side, cur = o.currency, tot = subtotal(o as never), other = d.side === "brand" ? d.deal.display_name : d.deal.brand_name;
+  const o = d.offers[0], open = o.status === "open" && new Date(o.expires_at) > new Date(), mine = o.made_by === d.side, cur = o.currency, other = d.side === "brand" ? d.deal.display_name : d.deal.brand_name;
   const row = (k: string, x: React.ReactNode) => x ? <div className="grid gap-1 border-b border-line py-2.5 sm:grid-cols-[11rem_1fr]"><dt className="font-semibold">{k}</dt><dd className="whitespace-pre-line">{x}</dd></div> : null;
   return <div className="max-w-3xl"><PageHead title={`Offer with ${other}`} action={d.conversationId && <Link className="btn-plain" href={`/messages?c=${d.conversationId}`}>Messages</Link>}>{d.deal.public_id}</PageHead>
     <Notice tone={open && !mine ? "warn" : "info"}>{open ? (mine ? `Waiting for ${other} to reply. This offer stays open until ${dateText(o.expires_at)}.` : `${other} sent you this offer. Reply by ${dateText(o.expires_at)}.`) : `This offer is ${o.status === "open" ? "expired" : o.status}.`}</Notice>
